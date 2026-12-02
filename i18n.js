@@ -5,11 +5,11 @@ export const PAGE_KEYS = ['home', 'vertex', 'teaching', 'campus', 'hotel', 'visu
 
 const en = {
   title: 'Mukun Sun | Website',
-  description: "Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating April 2027.",
+  description: "Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating August 2027.",
   metadata: {
     home: {
       title: 'Mukun Sun | Website',
-      description: "Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating April 2027.",
+      description: "Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating August 2027.",
       imageAlt: 'Mukun Sun | Communication, Community & Music',
     },
     vertex: {
@@ -212,7 +212,7 @@ const en = {
     '.hero h1': 'Mukun Sun',
     '.hero .role': 'Marketing &amp; Communication',
     '.hero-description': 'I create social content, coordinate campaigns and turn audience research into practical recommendations.',
-    '.hero-education': 'Strategic Communication at Southern Utah University · Expected graduation April 2027',
+    '.hero-education': 'Strategic Communication at Southern Utah University · Expected graduation August 2027',
     '.hero-primary': 'Explore my work <span aria-hidden="true">→</span>',
     '#vertex-nav .brand': 'Mukun Sun<span class="en">Vertex</span>',
     '#vertex-nav .links': '<a href="#vertex-context">Context</a><a href="#vertex-scope">Work</a><a href="#vertex-approach">How</a><a href="#vertex-data">Data</a><a href="#vertex-tooling">Tools</a><a href="#vertex-evidence">Numbers</a><a href="#vertex-community">Community</a>',
@@ -510,7 +510,7 @@ const en = {
     '#projects .project-row--visual .project-action': 'View project <span aria-hidden="true">→</span>',
     '#edu .stitle': 'Education',
     '#edu .edu-entry:nth-child(1) .edu-school': 'Southern Utah University',
-    '#edu .edu-entry:nth-child(1) .edu-dates': "Apr 2027",
+    '#edu .edu-entry:nth-child(1) .edu-dates': "Aug 2027",
     '#edu .edu-entry:nth-child(1) .edu-degree': 'B.S. in Strategic Communication',
     '#edu .edu-entry:nth-child(1) .edu-secondary': 'Minor · Business Analytics',
     "#edu .edu-coursework": "Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics. Data Management is planned spring coursework.",
@@ -581,11 +581,11 @@ const en = {
 
 const zh = {
   title: '孙慕坤｜传播、社群与音乐',
-  description: "孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 4 月毕业。",
+  description: "孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 8 月毕业。",
   metadata: {
     home: {
       title: '孙慕坤｜传播、社群与音乐',
-      description: "孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 4 月毕业。",
+      description: "孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 8 月毕业。",
       imageAlt: 'Mukun Sun | 传播、社群与音乐',
     },
     vertex: {
@@ -788,7 +788,7 @@ const zh = {
     '.hero h1': '孙慕坤',
     '.hero .role': '营销传播',
     '.hero-description': '我制作社交内容、协调传播活动，并根据受众研究提出具体建议。',
-    '.hero-education': '南犹他大学战略传播专业，预计于 2027 年 4 月毕业',
+    '.hero-education': '南犹他大学战略传播专业，预计于 2027 年 8 月毕业',
     '.hero-primary': '查看我的作品 <span aria-hidden="true">→</span>',
     '#vertex-nav .brand': '孙慕坤<span class="en">Vertex</span>',
     '#vertex-nav .links': '<a href="#vertex-context">背景</a><a href="#vertex-scope">工作</a><a href="#vertex-approach">方法</a><a href="#vertex-data">数据</a><a href="#vertex-tooling">工具</a><a href="#vertex-evidence">数字</a><a href="#vertex-community">社区</a>',
@@ -1086,7 +1086,7 @@ const zh = {
     '#projects .project-row--visual .project-action': '查看项目 <span aria-hidden="true">→</span>',
     '#edu .stitle': '教育经历',
     '#edu .edu-entry:nth-child(1) .edu-school': '南犹他大学',
-    '#edu .edu-entry:nth-child(1) .edu-dates': "2027 年 4 月毕业",
+    '#edu .edu-entry:nth-child(1) .edu-dates': "2027 年 8 月毕业",
     '#edu .edu-entry:nth-child(1) .edu-degree': '战略传播理学学士（在读）',
     '#edu .edu-entry:nth-child(1) .edu-secondary': '辅修 · 商业分析',
     "#edu .edu-coursework": "相关课程：社交媒体策略、战略传播活动、数据分析。数据管理为春季计划课程。",
