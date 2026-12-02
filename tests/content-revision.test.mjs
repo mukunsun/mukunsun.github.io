@@ -5,7 +5,7 @@ import { LANGUAGES } from '../i18n.js';
 
 test('education copy keeps coursework concise and emphasizes the Business Analytics minor', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /class="edu-dates">Apr 2027<\/p>/);
+  assert.match(html, /class="edu-dates">Aug 2027<\/p>/);
   const education = html.match(/<section[^>]+id="edu"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(education, /Aug 2025|May 2027|Wuhan Polytechnic University/);
   assert.match(html, /Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics\. Data Management is planned spring coursework/);
@@ -19,7 +19,7 @@ test('education copy keeps coursework concise and emphasizes the Business Analyt
 
 test('the homepage introduction is concise and outside-work routes remain direct', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<p class="hero-education">Strategic Communication at Southern Utah University · Expected graduation April 2027<\/p>/);
+  assert.match(html, /<p class="hero-education">Strategic Communication at Southern Utah University · Expected graduation August 2027<\/p>/);
   assert.match(html, /<a class="hero-primary" href="#experience">Explore my work/);
   assert.match(html, /href="music\.html"/);
   assert.match(html, /href="photography\.html"/);
