@@ -10,7 +10,7 @@ test('hero leads with the approved concise identity line', async () => {
 
 test('homepage exposes complete sharing metadata', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const description = 'Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating April 2027.';
+  const description = 'Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating August 2027.';
   assert.match(html, /rel="canonical" href="https:\/\/mukunsun\.com\/"/);
   assert.match(html, /rel="icon" href="assets\/favicon\.svg"/);
   assert.match(html, /property="og:title"/);
