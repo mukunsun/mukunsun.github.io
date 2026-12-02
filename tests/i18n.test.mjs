@@ -380,9 +380,9 @@ test('applyLanguage uses page-specific metadata in both languages', () => {
     }
   }
   assert.equal(LANGUAGES.en.metadata.home.title, 'Mukun Sun | Website');
-  assert.equal(LANGUAGES.en.metadata.home.description, 'Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating April 2027.');
+  assert.equal(LANGUAGES.en.metadata.home.description, 'Marketing and communications work by Mukun Sun: campus campaigns, creator partnerships, campaign analysis, and an AI tool in development. Graduating August 2027.');
   assert.equal(LANGUAGES.zh.metadata.home.title, '孙慕坤｜传播、社群与音乐');
-  assert.equal(LANGUAGES.zh.metadata.home.description, '孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 4 月毕业。');
+  assert.equal(LANGUAGES.zh.metadata.home.description, '孙慕坤的营销传播作品集：校园推广、创作者合作、数据分析与开发中的 AI 工具。南犹他大学战略传播专业，辅修商业分析，预计 2027 年 8 月毕业。');
   for (const language of ['en', 'zh']) {
     for (const page of PAGE_KEYS) {
       const metadata = LANGUAGES[language].metadata[page];
@@ -449,5 +449,5 @@ test('page exposes a bilingual control and direct outside-work gateway media', a
   assert.equal(LANGUAGES.en.attributes[portrait].alt, 'Portrait of Mukun Sun');
   assert.equal(LANGUAGES.zh.attributes[portrait].alt, '孙慕坤肖像');
   assert.doesNotMatch(html, /<details class="visual-archive"/);
-  assert.match(html, /src="i18n\.js\?v=20261121-resume"/);
+  assert.match(html, /src="i18n\.js\?v=20261201-graduation"/);
 });

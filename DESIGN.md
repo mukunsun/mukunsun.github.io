@@ -10,7 +10,7 @@ The approved homepage order is **introduction → work experience → projects �
 
 - Work Experience opens with the active SUU Tutoring Center case. Each main experience row pairs the organization and role with responsibilities, results, and a detail link.
 - Projects are four editorial links. Microloud leads with an explicit in-development status and the supplied official logo preview; campus, hotel and visual work retain their approved images. The second-layer routes are `projects/microloud.html`, `projects/campus-campaign.html`, `projects/hotel-jazz.html`, and `projects/visual-work.html`.
-- Education presents one verified SUU entry, April 2027 graduation, Business Analytics minor, SUU GPA and selected coursework. Data Management stays explicitly labeled as planned spring coursework. A collapsed native disclosure contains eight SUU competency credentials and their public verification links. No unverified enrollment start date or completed-course claim.
+- Education presents one verified SUU entry, August 2027 graduation, Business Analytics minor, SUU GPA and selected coursework. Data Management stays explicitly labeled as planned spring coursework. A collapsed native disclosure contains eight SUU competency credentials and their public verification links. No unverified enrollment start date or completed-course claim.
 - The **asymmetric Outside Work** gateway uses one large Music track and a filled supporting column for Photography and Places, with one route to `outside-work.html`.
 - Contact is neutral and limited to email and LinkedIn.
 
