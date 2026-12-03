@@ -449,5 +449,5 @@ test('page exposes a bilingual control and direct outside-work gateway media', a
   assert.equal(LANGUAGES.en.attributes[portrait].alt, 'Portrait of Mukun Sun');
   assert.equal(LANGUAGES.zh.attributes[portrait].alt, '孙慕坤肖像');
   assert.doesNotMatch(html, /<details class="visual-archive"/);
-  assert.match(html, /src="i18n\.js\?v=20261201-graduation"/);
+  assert.match(html, /src="i18n\.js\?v=20261202-type"/);
 });

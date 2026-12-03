@@ -8,7 +8,7 @@ test('education copy keeps coursework concise and emphasizes the Business Analyt
   assert.match(html, /class="edu-dates">Aug 2027<\/p>/);
   const education = html.match(/<section[^>]+id="edu"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(education, /Aug 2025|May 2027|Wuhan Polytechnic University/);
-  assert.match(html, /Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics\. Data Management is planned spring coursework/);
+  assert.match(html, /Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics, and Data Management\.<\/p>/);
   assert.match(html, /SUU GPA: 3\.66\/4\.0/);
   assert.doesNotMatch(html, /Degree awarded upon completion at SUU/);
   assert.match(html, /<p class="edu-secondary">Minor · Business Analytics<\/p>/);
@@ -28,6 +28,8 @@ test('the homepage introduction is concise and outside-work routes remain direct
 });
 
 test('English and Chinese dictionaries own the revised concise content', () => {
+  assert.equal(LANGUAGES.en.copy['#edu .edu-coursework'], 'Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics, and Data Management.');
+  assert.equal(LANGUAGES.zh.copy['#edu .edu-coursework'], '相关课程：社交媒体策略、战略传播活动、数据分析、数据管理。');
   for (const language of ['en', 'zh']) {
     const copy = LANGUAGES[language].copy;
     assert.equal(Object.hasOwn(copy, '#projects .project-row:nth-child(1) .project-evidence'), false);

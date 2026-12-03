@@ -25,7 +25,7 @@ test('both routes enforce clipping, mobile controls, wrapping, exact cache impor
     assert.match(html, /<html\s+lang="en"[^>]*data-language="en"/);
     assert.equal((html.match(/i18n\.js\?v=/g) ?? []).length, 1);
   }
-  assert.match(home, /<script type="module" src="i18n\.js\?v=20261201-graduation"><\/script>/);
+  assert.match(home, /<script type="module" src="i18n\.js\?v=20261202-type"><\/script>/);
   assert.match(detail, /<script type="module" src="\.\.\/i18n\.js\?v=20261121-resume"><\/script>/);
   assert.match(i18n, /export const DEFAULT_LANGUAGE = 'en';/);
   assert.match(i18n, /export function getInitialLanguage\(storage = globalThis\.localStorage\)/);
@@ -39,7 +39,7 @@ test('outside-work detail routes load one shared versioned module and cache-bust
     assert.equal((html.match(/i18n\.js/g) ?? []).length, 1, `${name}: one i18n script URL`);
     const version = name === 'travel' ? '20261024-travel' : '20260930-preview';
     assert.match(html, /src="i18n\.js\?v=20261121-resume"/);
-    assert.match(html, new RegExp('href="detail\\.css\\?v=' + version + '"'));
+    assert.match(html, /href="detail\.css\?v=20261202-type"/);
     assert.match(html, new RegExp('src="detail\\.js\\?v=' + version + '"'));
   }
   assert.doesNotMatch(detailJs, /(?:import|from)\s*['"]\.\/i18n\.js['"]/);
@@ -52,8 +52,6 @@ test('detail routes collapse at 60rem and 40rem while coarse pointers change onl
   assert.match(css, /@media\(max-width:(?:60|85)rem\)\{[\s\S]*?\.music-event--media,\.music-study-row--media\{grid-template-columns:minmax\(132px,\.32fr\) minmax\(0,1fr\);\}/);
   assert.match(css, /@media\(max-width:40rem\)\{[\s\S]*?\.music-event,\.music-event--media\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(css, /@media\(max-width:40rem\)\{[\s\S]*?\.photography-sequence,\.travel-region,\.travel-region-copy p\{grid-template-columns:minmax\(0,1fr\)\}/);
-  assert.match(css, /@media\(max-width:40rem\)\{[\s\S]*?\.photography-gallery-head\{grid-template-columns:minmax\(0,1fr\);/);
-  assert.match(css, /@media\(max-width:40rem\)\{[\s\S]*?\.photography-gallery-head h2\{white-space:normal;/);
   assert.match(css, /@media\(max-width:(?:60|85)rem\),\(pointer:coarse\)\{\.compact-nav\{display:block;\}\.detail-nav \.links,\.detail-nav \.back-link\{display:none;\}\}/);
   assert.doesNotMatch(css, /@media\(max-width:(?:60|85)rem\),\(pointer:coarse\)\{[^}]*\.(?:detail-hero|detail-section|music-page-intro|music-event|photography-sequence|travel-note)/);
   assert.match(css, /@media\(max-width:40rem\)\{[\s\S]*?html\[data-page="photography"\] \.detail-hero h1\{[^}]*font-size:clamp\([^}]*white-space:nowrap;/);

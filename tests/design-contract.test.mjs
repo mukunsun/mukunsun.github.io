@@ -18,10 +18,12 @@ test('the site uses the locked Professional Personal design system', async () =>
   assert.match(design, /dark-gallery motion/i);
   assert.match(design, /wide-screen balance rule/i);
   assert.match(tokens, /--color-paper:\s*oklch\(0\.152 0\.006 60\)/);
-  assert.match(tokens, /--font-display:/);
+  assert.match(tokens, /--font-display:\s*var\(--font-body\)/);
   assert.match(tokens, /--color-accent-deep:\s*oklch\(0\.55 0\.145 42\)/);
   assert.match(tokens, /--ease-legacy:\s*cubic-bezier\(\.22,1,\.36,1\)/);
-  assert.match(homepage, /href="tokens\.css"/);
+  assert.match(homepage, /href="tokens\.css\?v=20261202-type"/);
+  assert.match(homepage, /\.stitle,\.closing h2\{[^}]*font-size:var\(--text-section-heading\)/);
+  assert.match(homepage, /\.edu-school,\.experience-role,\.project-copy strong,\.outside-card strong\{[^}]*font-size:var\(--text-item-heading\)/);
   assert.match(homepage, /--ember-d:var\(--color-accent-deep\)/);
   assert.match(homepage, /--ease2:var\(--ease-legacy\)/);
   assert.doesNotMatch(homepage, /class="ghost"[^>]*>营</);

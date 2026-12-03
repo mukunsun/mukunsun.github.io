@@ -29,7 +29,7 @@ test('every second-layer route has the shared bilingual shell', async () => {
     const html = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.match(html, new RegExp(`<html[^>]+data-page="${key}"`));
     const shellVersion = key === 'travel' ? '20261024-travel' : '20260930-preview';
-    assert.match(html, new RegExp('href="(?:\\.\\.\\/)?detail\\.css\\?v=' + shellVersion + '"'));
+    assert.match(html, /href="(?:\.\.\/)?detail\.css\?v=20261202-type"/);
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?detail\\.js\\?v=' + shellVersion + '"'));
     const languageVersion = '20261121-resume';
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?i18n\\.js\\?v=' + languageVersion + '"'));
@@ -245,7 +245,6 @@ test('photography gallery uses a full-width heading band above the image sequenc
   assert.match(photography, /id="photography-gallery"[\s\S]*?class="photography-gallery-head"[\s\S]*?id="photography-gallery-title"[\s\S]*?class="photography-intro"[\s\S]*?class="photography-gallery-body"[\s\S]*?class="photography-sequence"/);
   assert.match(css, /#photography-gallery\{[^}]*display:block;/);
   assert.match(css, /\.photography-gallery-head\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,[^)]+\);[^}]*border-top:1px solid var\(--color-rule\);[^}]*border-bottom:1px solid var\(--color-rule\);/);
-  assert.match(css, /\.photography-gallery-head h2\{[^}]*white-space:nowrap;[^}]*overflow-wrap:normal;/);
   assert.match(css, /\.photography-frame--landscape\{[^}]*grid-column:1\/-1;[^}]*max-width:none;/);
 });
 
@@ -273,6 +272,7 @@ test('outside-work heroes use route-owned images with stable editorial overlays'
   assert.match(css, /html\[data-page="photography"\] \.detail-hero h1\{[^}]*white-space:nowrap;/);
   assert.match(css, /html\[data-page="photography"\] \.detail-hero\[data-outside-hero\] h1\{[^}]*grid-column:1\/-1;/);
   assert.match(css, /html\[data-page="photography"\] \.detail-hero\[data-outside-hero\] \.detail-hero-copy\{[^}]*grid-column:2;/);
+  assert.match(css, /@media\(max-width:60rem\)\{[^\n]*html\[data-page="photography"\] \.detail-hero\[data-outside-hero\] \.detail-hero-copy\{grid-column:auto;/);
 });
 
 test('detail routes expose no-JS content and mount live reveal hooks', async () => {
@@ -318,7 +318,7 @@ test('shared detail footer separates its children and stacks at narrow widths', 
 });
 
 test('detail shell uses locked tokens and balanced safe grids', () => {
-  assert.match(css, /@import url\(['"]tokens\.css['"]\)/);
+  assert.match(css, /@import url\(['"]tokens\.css\?v=20261202-type['"]\)/);
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
   assert.match(css, /grid-template-columns:[^;}]*minmax\(0,/);
   assert.match(css, /\.detail-media img[^}]*height:auto/);

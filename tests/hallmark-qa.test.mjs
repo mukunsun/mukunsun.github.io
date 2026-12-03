@@ -35,7 +35,7 @@ test('render CSS consumes locked color tokens instead of raw colors', () => {
 
 test('shared detail shell keeps its dark-gallery contract self-contained', () => {
   assert.match(detailShell, /Hallmark 路 shared detail shell/);
-  assert.match(detailShell, /@import url\(['"]tokens\.css['"]\)/);
+  assert.match(detailShell, /@import url\(['"]tokens\.css\?v=20261202-type['"]\)/);
   assert.doesNotMatch(detailShell, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
   assert.match(detailShell, /\.image-dialog\{[^}]*max-width:min\(94vw,1400px\)/);
   assert.match(detailShell, /@media\(max-width:40rem\)\{\.detail-grid\{grid-template-columns:minmax\(0,1fr\)/);
@@ -51,7 +51,7 @@ test('motion avoids layout-property transitions and stacked hover effects', () =
   assert.doesNotMatch(home, /\.experience-link:hover\{[^}]*gap:/);
 });
 
-test('Fragment Mono is restricted to compact evidence numbers and the detail wordmark', () => {
+test('Fragment Mono is restricted to compact evidence numbers', () => {
   assert.match(tokens, /--font-mono:\s*'Fragment Mono',\s*ui-monospace/);
   for (const html of [home, detail]) {
     assert.match(html, /family=Fragment\+Mono:ital@0;1/);
@@ -59,9 +59,8 @@ test('Fragment Mono is restricted to compact evidence numbers and the detail wor
   const homeUses = inlineStyles(home).match(/font-family:var\(--mono\)/g) ?? [];
   const detailUses = inlineStyles(detail).match(/font-family:var\(--font-mono\)/g) ?? [];
   assert.equal(homeUses.length, 1);
-  assert.equal(detailUses.length, 2);
+  assert.equal(detailUses.length, 1);
   assert.match(home, /\.experience-proofline strong\{[^}]*font-family:var\(--mono\)/);
-  assert.match(detail, /html\[lang="zh"\] \.nav \.brand \.en\{font-family:var\(--font-mono\)/);
   assert.match(detail, /\.evidence-table strong\{font-family:var\(--font-mono\)/);
 });
 

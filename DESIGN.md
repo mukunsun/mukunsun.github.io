@@ -10,7 +10,7 @@ The approved homepage order is **introduction → work experience → projects �
 
 - Work Experience opens with the active SUU Tutoring Center case. Each main experience row pairs the organization and role with responsibilities, results, and a detail link.
 - Projects are four editorial links. Microloud leads with an explicit in-development status and the supplied official logo preview; campus, hotel and visual work retain their approved images. The second-layer routes are `projects/microloud.html`, `projects/campus-campaign.html`, `projects/hotel-jazz.html`, and `projects/visual-work.html`.
-- Education presents one verified SUU entry, August 2027 graduation, Business Analytics minor, SUU GPA and selected coursework. Data Management stays explicitly labeled as planned spring coursework. A collapsed native disclosure contains eight SUU competency credentials and their public verification links. No unverified enrollment start date or completed-course claim.
+- Education presents one verified SUU entry, August 2027 graduation, Business Analytics minor, SUU GPA and selected coursework. Selected coursework lists Data Management alongside the other relevant courses. A collapsed native disclosure contains eight SUU competency credentials and their public verification links. No unverified enrollment start date or completed-course claim.
 - The **asymmetric Outside Work** gateway uses one large Music track and a filled supporting column for Photography and Places, with one route to `outside-work.html`.
 - Contact is neutral and limited to email and LinkedIn.
 
@@ -20,7 +20,7 @@ The authored visual baseline remains **Gallery in the Dark**: warm black surface
 
 Shared color, effect, type, spacing, motion, and width values come from `tokens.css`; render CSS does not introduce route-local palettes or raw color values. Layout, content, language, and motion contracts stay identical between themes, while navigation translucency, media treatment, overlays, dialog backdrops, and ambient effects consume theme-aware semantic tokens.
 
-The accent is reserved for focus, evidence numbers, and a small number of interaction cues. Contrast remains functional at small sizes. On the homepage, Fragment Mono is reserved for evidence numbers. The Chinese Vertex detail page also uses it for the Latin wordmark.
+The accent is reserved for focus, evidence numbers, and a small number of interaction cues. Contrast remains functional at small sizes. Noto Sans SC is shared by headings, body copy, and navigation in both languages. The homepage and detail pages share section and item heading styles. Fragment Mono is reserved for evidence numbers.
 
 ## Layout
 
