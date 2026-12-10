@@ -1,5 +1,5 @@
 /* Hallmark 路 shared detail shell · pre-emit critique: P5 H5 E5 S5 R5 V4 · genre: atmospheric editorial · tone: quiet, image-led · anchor: warm amber · macrostructure: image-integrated detail routes */
-@import url('tokens.css?v=20261202-type');
+@import url('tokens.css?v=20261210-serif');
 
 *{box-sizing:border-box;}
 html{overflow-x:clip;background:var(--color-paper);scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
@@ -95,7 +95,7 @@ html[data-page="teaching"] .detail-hero h1{font-size:clamp(3rem,5vw,5rem);overfl
 .music-entry{display:grid;grid-template-columns:minmax(132px,.34fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--color-rule);}
 .music-entry-meta{display:flex;flex-direction:column;gap:var(--space-2xs);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);}
 .music-entry-body{min-width:0;}
-.music-entry-body h3,.music-event-copy h2{margin:0 0 var(--space-xs);font-family:var(--font-display);font-size:var(--text-item-heading);font-weight:var(--weight-heading);line-height:var(--leading-item-heading);letter-spacing:var(--tracking-heading);color:var(--color-ink);text-wrap:balance;}
+.music-entry-body h3,.music-event-copy h2,.tutoring-learnings h3,.tutoring-series-copy h3{margin:0 0 var(--space-xs);font-family:var(--font-display);font-size:var(--text-item-heading);font-weight:var(--weight-heading);line-height:var(--leading-item-heading);letter-spacing:var(--tracking-heading);color:var(--color-ink);text-wrap:balance;}
 .music-entry-description{max-width:56ch;margin:0;color:var(--color-ink-soft);}
 .music-entry-media{max-width:360px;margin-top:var(--space-md);}
 .music-entry-media--landscape{max-width:560px;}

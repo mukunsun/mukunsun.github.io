@@ -39,7 +39,7 @@ test('outside-work detail routes load one shared versioned module and cache-bust
     assert.equal((html.match(/i18n\.js/g) ?? []).length, 1, `${name}: one i18n script URL`);
     const version = name === 'travel' ? '20261024-travel' : '20260930-preview';
     assert.match(html, /src="i18n\.js\?v=20261121-resume"/);
-    assert.match(html, /href="detail\.css\?v=20261202-type"/);
+    assert.match(html, /href="detail\.css\?v=20261210-serif"/);
     assert.match(html, new RegExp('src="detail\\.js\\?v=' + version + '"'));
   }
   assert.doesNotMatch(detailJs, /(?:import|from)\s*['"]\.\/i18n\.js['"]/);

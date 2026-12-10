@@ -29,7 +29,7 @@ test('every second-layer route has the shared bilingual shell', async () => {
     const html = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.match(html, new RegExp(`<html[^>]+data-page="${key}"`));
     const shellVersion = key === 'travel' ? '20261024-travel' : '20260930-preview';
-    assert.match(html, /href="(?:\.\.\/)?detail\.css\?v=20261202-type"/);
+    assert.match(html, /href="(?:\.\.\/)?detail\.css\?v=20261210-serif"/);
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?detail\\.js\\?v=' + shellVersion + '"'));
     const languageVersion = '20261121-resume';
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?i18n\\.js\\?v=' + languageVersion + '"'));
@@ -318,7 +318,7 @@ test('shared detail footer separates its children and stacks at narrow widths', 
 });
 
 test('detail shell uses locked tokens and balanced safe grids', () => {
-  assert.match(css, /@import url\(['"]tokens\.css\?v=20261202-type['"]\)/);
+  assert.match(css, /@import url\(['"]tokens\.css\?v=20261210-serif['"]\)/);
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
   assert.match(css, /grid-template-columns:[^;}]*minmax\(0,/);
   assert.match(css, /\.detail-media img[^}]*height:auto/);

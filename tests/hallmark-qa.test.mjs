@@ -35,7 +35,7 @@ test('render CSS consumes locked color tokens instead of raw colors', () => {
 
 test('shared detail shell keeps its dark-gallery contract self-contained', () => {
   assert.match(detailShell, /Hallmark 路 shared detail shell/);
-  assert.match(detailShell, /@import url\(['"]tokens\.css\?v=20261202-type['"]\)/);
+  assert.match(detailShell, /@import url\(['"]tokens\.css\?v=20261210-serif['"]\)/);
   assert.doesNotMatch(detailShell, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(/i);
   assert.match(detailShell, /\.image-dialog\{[^}]*max-width:min\(94vw,1400px\)/);
   assert.match(detailShell, /@media\(max-width:40rem\)\{\.detail-grid\{grid-template-columns:minmax\(0,1fr\)/);
