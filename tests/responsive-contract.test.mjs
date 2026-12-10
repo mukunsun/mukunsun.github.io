@@ -139,3 +139,9 @@ test('homepage spotlight animation settles instead of running forever', async ()
     'the convergence exit must run before another animation frame is requested',
   );
 });
+
+test('the YUYO case title wraps between words and gains a full-width column on smaller screens', async () => {
+  const html = await readFile(new URL('../projects/xinyuyou.html', import.meta.url), 'utf8');
+  assert.match(html, /#xinyuyou-hero h1\s*\{[^}]*overflow-wrap:normal;[^}]*word-break:normal;[^}]*hyphens:none;/);
+  assert.match(html, /@media\(max-width:60rem\)\s*\{\s*#xinyuyou-hero\s*\{grid-template-columns:minmax\(0,1fr\);/);
+});

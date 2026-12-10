@@ -22,7 +22,35 @@
   <style>
     @font-face{font-family:'GSansSC';src:local('Noto Sans SC'),local('Source Han Sans SC');font-weight:100 900;font-display:swap;}
     /* Image-free hero: paper blooms + faint brand wordmark */
-    #xinyuyou-hero{position:relative;isolation:isolate;overflow:hidden;}
+    #xinyuyou-hero{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+      grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+      align-items:start;
+      column-gap:clamp(32px,5vw,72px);
+      padding-top:clamp(112px,12vw,152px);
+      padding-bottom:clamp(72px,8vw,112px);
+    }
+    #xinyuyou-hero h1{
+      font-size:clamp(2.5rem,4.8vw,4rem);
+      overflow-wrap:normal;
+      word-break:normal;
+      hyphens:none;
+    }
+    #xinyuyou-hero .detail-hero-copy{width:100%;max-width:58ch;justify-self:end;}
+    @media(max-width:60rem){
+      #xinyuyou-hero{grid-template-columns:minmax(0,1fr);row-gap:var(--space-lg);}
+      #xinyuyou-hero h1{font-size:clamp(1.875rem,7.1vw,3.5rem);}
+      #xinyuyou-hero .detail-hero-copy{justify-self:start;}
+    }
+    @media(max-width:40rem){
+      #xinyuyou-hero{
+        padding-top:clamp(108px,24vw,132px);
+        padding-bottom:var(--space-xl);
+        row-gap:var(--space-md);
+      }
+    }
     #xinyuyou-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(80% 60% at 72% 8%,var(--color-bloom-hot),transparent 60%),radial-gradient(90% 70% at 12% 96%,var(--color-bloom-low),transparent 62%);}
     #xinyuyou-hero::after{content:"Pawreto";position:absolute;right:-2%;bottom:-9%;z-index:-1;font-family:var(--font-display);font-size:clamp(6rem,19vw,17rem);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--color-ink);opacity:.05;pointer-events:none;user-select:none;}
     /* Evidence table (matches vertex page) */
