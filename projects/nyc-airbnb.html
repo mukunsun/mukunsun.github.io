@@ -23,17 +23,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&amp;family=Noto+Serif+SC:wght@200..900&amp;family=Fragment+Mono:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../detail.css?v=20261210-serif">
-  <link rel="stylesheet" href="../assets/project/nyc-airbnb/case.css">
+  <link rel="stylesheet" href="../assets/project/nyc-airbnb/case.css?v=airbnb-charts">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
   <nav class="detail-nav" id="airbnb-nav" aria-label="Project navigation">
     <a class="brand" href="../index.html">Mukun Sun</a>
     <div class="nav-actions">
-      <div class="links"><a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a></div>
+      <div class="links"><a href="#airbnb-method">Data</a><a href="#airbnb-model">Model</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a></div>
       <details class="compact-nav">
         <summary aria-label="Open project navigation">Sections</summary>
-        <div class="compact-links" role="navigation" aria-label="Project sections"><a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">Projects</a></div>
+        <div class="compact-links" role="navigation" aria-label="Project sections"><a href="#airbnb-method">Data</a><a href="#airbnb-model">Model</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">Projects</a></div>
       </details>
       <a class="back-link" href="../index.html#projects">← Projects</a>
       <div class="lang-switch" role="group" aria-label="Language">
@@ -81,33 +81,145 @@
           <li class="airbnb-legend-fit"><span>Estimate and 95% confidence interval</span></li>
           <li class="airbnb-legend-prediction"><span>Approximate 95% individual prediction interval</span></li>
         </ul>
-        <p class="airbnb-chart-note">The fitted prices differ by $59.29 per night. The ranges for individual listings overlap substantially.</p>
+        <p class="airbnb-chart-note">The fitted prices differ by $59.29 per night. The individual intervals overlap substantially and assume constant log-error variance.</p>
       </figure>
     </header>
 
-    <section class="detail-section" id="airbnb-method" aria-labelledby="airbnb-method-title" data-reveal>
-      <h2 id="airbnb-method-title">How I made the comparison</h2>
-      <div class="detail-section-copy">
-        <p>I used the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I started with 7,100 rows, removed duplicate and private or shared-room records, and excluded listings with missing guest capacity or an invalid price. That left <strong>3,542 entire homes and apartments</strong>.</p>
-        <p>In R, I modeled log nightly price using bathroom count, guest capacity, and borough. The log model reduced the uneven residual spread I saw with prices in dollars, though the spread still increased at higher prices. I resampled the listings and refit the model 5,000 times to estimate uncertainty.</p>
+    <section class="detail-section airbnb-section" id="airbnb-method" aria-labelledby="airbnb-method-title" data-reveal>
+      <h2 id="airbnb-method-title">Which listings made the cut?</h2>
+      <div class="detail-section-copy airbnb-lead"><p>I started with the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I focused on entire homes and apartments because private or shared rooms can share bathrooms. I kept half baths, the two zero-bath records, and all positive asking prices for the baseline, then checked whether those choices mattered.</p></div>
+      <figure class="airbnb-figure airbnb-wide" id="airbnb-sample">
+        <figcaption><h3>From raw rows to the model sample</h3></figcaption>
+        <ol class="airbnb-flow">
+          <li><strong>7,100</strong><span>Raw NYC rows</span></li>
+          <li><strong>7,000</strong><span>After removing 100 exact duplicates</span></li>
+          <li><strong>3,579</strong><span>Entire homes after excluding 3,421 private or shared rooms</span></li>
+          <li><strong>3,542</strong><span>After excluding 36 missing guest counts and one negative price</span></li>
+        </ol>
+      </figure>
+    </section>
+
+    <section class="detail-section airbnb-section" id="airbnb-explore" aria-labelledby="airbnb-explore-title" data-reveal>
+      <h2 id="airbnb-explore-title">What the raw data showed</h2>
+      <div class="detail-section-copy airbnb-lead"><p>The one- and two-bath medians were far apart. Homes with more bathrooms also tended to sleep more people, and typical prices differed by borough. That led me to compare listings at the same guest capacity and within the same borough.</p></div>
+      <div class="airbnb-figure-grid airbnb-wide">
+        <figure class="detail-media airbnb-figure" id="airbnb-eda-price" data-reveal="media">
+          <h3>Distribution of nightly prices</h3>
+          <p class="airbnb-units">Nightly asking price (USD) · Number of listings</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/nightly-price.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/nightly-price.webp" width="1080" height="610" alt="Histogram of 3,542 prices in $50 bins, heavily concentrated below $300, with a long tail approaching $2,000." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The median was $165, marked by the dashed line. The middle half ranged from $122 to $225, while the most expensive listing reached $1,975.</figcaption>
+        </figure>
+        <figure class="detail-media airbnb-figure" id="airbnb-eda-baths" data-reveal="media">
+          <h3>Raw prices by bathroom count</h3>
+          <p class="airbnb-units">Bathroom count and group size · Nightly price on a log scale</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/price-by-bath.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/price-by-bath.webp" width="1080" height="610" alt="Box plots for six bathroom groups. The one- and two-bath boxes overlap. Sample sizes from left to right are 3, 3,079, 85, 280, 48, and 47." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The raw medians were $150 for one bath and $300 for two. Prices overlap, and the two groups contain 3,079 and 280 listings respectively. Each box spans the middle half of its group.</figcaption>
+        </figure>
+        <figure class="detail-media airbnb-figure" id="airbnb-eda-capacity" data-reveal="media">
+          <h3>Bathrooms and guest capacity</h3>
+          <p class="airbnb-units">Bathroom count · Maximum guests · Color indicates listing count</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/capacity-by-bath.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/capacity-by-bath.webp" width="1080" height="610" alt="Heatmap of bathroom count and guest capacity. The three largest cells are one-bath listings that sleep two, four, or three guests." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Bathroom count and capacity were positively correlated (r = 0.53). Brighter cells contain more listings. The color scale is logarithmic.</figcaption>
+        </figure>
+        <figure class="airbnb-figure" id="airbnb-eda-borough" data-reveal="media">
+          <h3>Median price by borough</h3>
+          <p class="airbnb-units">Unadjusted nightly medians (USD) and sample sizes</p>
+          <dl class="airbnb-borough-bars">
+            <div><dt><span class="airbnb-borough">Manhattan</span> <small>n = 1,827</small></dt><dd><span class="airbnb-bar" style="--share:99%" aria-hidden="true"></span><strong>$198</strong></dd></div>
+            <div><dt><span class="airbnb-borough">Brooklyn</span> <small>n = 1,376</small></dt><dd><span class="airbnb-bar" style="--share:73.5%" aria-hidden="true"></span><strong>$147</strong></dd></div>
+            <div><dt><span class="airbnb-borough">Queens</span> <small>n = 276</small></dt><dd><span class="airbnb-bar" style="--share:60%" aria-hidden="true"></span><strong>$120</strong></dd></div>
+            <div><dt><span class="airbnb-borough">Staten Island</span> <small>n = 26</small></dt><dd><span class="airbnb-bar" style="--share:56.5%" aria-hidden="true"></span><strong>$113</strong></dd></div>
+            <div><dt><span class="airbnb-borough">Bronx</span> <small>n = 37</small></dt><dd><span class="airbnb-bar" style="--share:50%" aria-hidden="true"></span><strong>$100</strong></dd></div>
+          </dl>
+          <figcaption>Manhattan and Brooklyn account for about 90% of this sample. Both have higher raw median prices than the other three boroughs.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="detail-section" id="airbnb-checks" aria-labelledby="airbnb-checks-title" data-reveal>
-      <h2 id="airbnb-checks-title">How the estimate changed</h2>
-      <div class="detail-section-copy">
-        <p class="airbnb-checks-summary">The association stayed positive across model checks. It was smaller when I compared listings by neighborhood and accounted for more property features.</p>
-        <table class="airbnb-table">
+    <section class="detail-section airbnb-section" id="airbnb-model" aria-labelledby="airbnb-model-title" data-reveal>
+      <h2 id="airbnb-model-title">Why I modeled log price</h2>
+      <div class="detail-section-copy airbnb-lead"><p>I first fit a regression in dollars with bathroom count, maximum guest capacity, and borough. The residuals were more spread out for higher fitted prices. I kept those predictors and refit the model with the natural log of nightly price.</p><p class="airbnb-equation"><strong>ln(price)</strong> = β₀ + β₁ × bathrooms + β₂ × capacity + borough adjustment</p><p>Brooklyn was the reference borough. The baseline estimates one bathroom coefficient for the full sample and explains 44.1% of the variation in log price.</p></div>
+      <div class="airbnb-figure-grid airbnb-wide">
+        <figure class="detail-media airbnb-figure" id="airbnb-model-dollar" data-reveal="media">
+          <h3>Residuals from the dollar model</h3>
+          <p class="airbnb-units">Fitted price (USD) · Actual minus fitted price (USD)</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/residuals-dollar.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/residuals-dollar.webp" width="1080" height="610" alt="Scatter plot of dollar residuals that spreads out as fitted price increases. A dashed horizontal line marks zero and a solid line shows the smoothed trend." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The errors fanned out as fitted prices rose. The lowest fitted price was about −$22.</figcaption>
+        </figure>
+        <figure class="detail-media airbnb-figure" id="airbnb-model-log" data-reveal="media">
+          <h3>Residuals from the log model</h3>
+          <p class="airbnb-units">Fitted log price · Actual minus fitted log price</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/residuals-log.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/residuals-log.webp" width="1080" height="610" alt="Scatter plot of log-price residuals against fitted log price. The smoothed line lies near zero for most observations." loading="lazy" decoding="async">
+          </a>
+          <figcaption>On the log scale the fan shape eased. Exponentiating the fitted values gives positive dollar prices. This panel uses log units on both axes.</figcaption>
+        </figure>
+        <figure class="detail-media airbnb-figure" id="airbnb-model-qq" data-reveal="media">
+          <h3>Normal Q–Q plot</h3>
+          <p class="airbnb-units">Theoretical normal quantiles · Standardized residuals</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/residuals-qq.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/residuals-qq.webp" width="1080" height="610" alt="The lower tail bends below the normal reference line and the upper tail bends above it." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The middle follows the reference line, but both tails bend away. Some listings have unusually large errors.</figcaption>
+        </figure>
+        <figure class="detail-media airbnb-figure" id="airbnb-model-spread" data-reveal="media">
+          <h3>Residual spread after logging</h3>
+          <p class="airbnb-units">Fitted log price · Square root of absolute standardized residual</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/residuals-spread.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/residuals-spread.webp" width="1080" height="610" alt="Scale-location scatter plot. The orange smooth rises as fitted log price increases." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The smoothed line still trends upward. The log model reduced uneven spread, and some heteroskedasticity remained.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section airbnb-section" id="airbnb-bootstrap" aria-labelledby="airbnb-bootstrap-title" data-reveal>
+      <h2 id="airbnb-bootstrap-title">How I estimated uncertainty</h2>
+      <div class="airbnb-bootstrap">
+      <div class="detail-section-copy airbnb-lead"><p>The bathroom coefficient was about 0.355 on the log scale. Converting with <strong>100 × (exp(β₁) − 1)</strong> gives the estimated percentage difference in fitted geometric mean asking price.</p><p>I sampled whole listing rows with replacement and refit the model 5,000 times. The 2.5th and 97.5th percentiles of those estimates gave the interval. This treats listings as independent, and the dataset has no host ID to account for clustering.</p></div>
+        <figure class="detail-media airbnb-figure" id="airbnb-bootstrap-draws" data-reveal="media">
+          <h3>Bathroom estimates across 5,000 refits</h3>
+          <p class="airbnb-units">Estimated price difference per extra bathroom · Number of refits</p>
+          <a class="media-button" href="../assets/project/nyc-airbnb/bootstrap-estimates.webp" data-enlarge>
+            <img src="../assets/project/nyc-airbnb/bootstrap-estimates.webp" width="1080" height="610" alt="Bootstrap histogram centered near 43%. The highlighted interval spans 36.0% to 49.7%, with the original estimate at 42.6%." loading="lazy" decoding="async">
+          </a>
+          <figcaption>The solid line marks +42.6%. The dashed bounds enclose the middle 95% of the bootstrap estimates, from +36.0% to +49.7%.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="detail-section airbnb-section" id="airbnb-checks" aria-labelledby="airbnb-checks-title" data-reveal>
+      <h2 id="airbnb-checks-title">How sensitive was the result?</h2>
+      <div class="detail-section-copy airbnb-checks-copy">
+        <p class="airbnb-checks-summary">All checks gave a positive association. The estimate barely shifted when I removed unusual listings. It moved more when I changed the comparison or accounted for more listing features.</p>
+        <p class="airbnb-checks-models">The quadratic model allows the price gap to change with bathroom count. Its 54.5% estimate is for the Brooklyn example at the top of the page. The model with neighborhood and listing features explained 59.9% of log-price variation on the same rows. Separate interaction checks suggested the gap may vary by borough and capacity, though uneven residual spread makes those tests exploratory.</p>
+        <p class="airbnb-checks-limits">The dataset gives asking prices, with no collection date, floor area, property condition, or booking outcomes. These estimates describe associations within the sample.</p>
+      </div>
+      <figure class="airbnb-figure airbnb-wide" id="airbnb-sensitivity">
+        <figcaption>
+          <h3>Estimated bathroom price difference across checks</h3>
+          <p class="airbnb-units">Percent change in fitted geometric mean price</p>
+        </figcaption>
+        <table class="airbnb-table airbnb-sensitivity-table">
           <thead><tr><th scope="col">Comparison</th><th scope="col">Estimated difference</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Baseline <span>Same borough and guest capacity</span></th><td>+42.6%</td></tr>
-            <tr><th scope="row">One- and two-bath listings only</th><td>+52.1%</td></tr>
-            <tr><th scope="row">Quadratic model <span>One to two baths, Brooklyn, four guests</span></th><td>+54.5%</td></tr>
-            <tr><th scope="row">Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span></th><td>+36.6%</td></tr>
+            <tr><th scope="row">Baseline <span>Same borough and guest capacity</span></th><td><strong>+42.6%</strong><span class="airbnb-bar" style="--share:71.000%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">One- and two-bath listings only <span>3,359 listings</span></th><td><strong>+52.1%</strong><span class="airbnb-bar" style="--share:86.833%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Quadratic model <span>One to two baths, Brooklyn, four guests</span></th><td><strong>+54.5%</strong><span class="airbnb-bar" style="--share:90.833%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span></th><td><strong>+36.6%</strong><span class="airbnb-bar" style="--share:61.000%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Omit the most influential listing</th><td><strong>+42.4%</strong><span class="airbnb-bar" style="--share:70.667%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">Omit zero baths or asking prices of $20 or less</th><td><strong>+42.7%</strong><span class="airbnb-bar" style="--share:71.167%" aria-hidden="true"></span></td></tr>
           </tbody>
         </table>
-        <p class="airbnb-checks-limits">About 90% of listings were in Brooklyn or Manhattan. The dataset records advertised prices and omits floor area, property condition, and the collection date. These are associations within the sample.</p>
-      </div>
+      </figure>
     </section>
 
     <section class="detail-section" id="airbnb-tableau" aria-labelledby="airbnb-tableau-title" data-reveal>
@@ -119,8 +231,12 @@
     </section>
   </main>
 
+  <dialog class="image-dialog" id="airbnb-dialog" aria-label="Enlarged chart">
+    <button class="dialog-close" type="button" data-dialog-close aria-label="Close chart">×</button>
+    <img alt="">
+  </dialog>
   <footer class="footer" id="airbnb-footer"><span>Mukun Sun · NYC Airbnb Pricing</span><a href="../index.html#projects">Return to projects</a></footer>
-  <script type="module" src="../i18n.js?v=20261215-airbnb"></script>
+  <script type="module" src="../i18n.js?v=20261215-airbnb-charts"></script>
   <script type="module" src="../detail.js?v=20260930-preview"></script>
 </body>
 </html>

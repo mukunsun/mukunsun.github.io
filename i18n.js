@@ -1461,9 +1461,9 @@ Object.assign(en.copy, {
   '#projects .project-row--airbnb .project-copy span': 'Analyzed 3,542 entire-home listings in R to see how nightly asking prices vary with bathroom count, guest capacity, and borough.',
   '#projects .project-row--airbnb .project-action': 'View case study <span aria-hidden="true">→</span>',
   '#airbnb-nav .brand': 'Mukun Sun',
-  '#airbnb-nav .links': '<a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a>',
+  "#airbnb-nav .links": "<a href=\"#airbnb-method\">Data</a><a href=\"#airbnb-model\">Model</a><a href=\"#airbnb-checks\">Model checks</a><a href=\"#airbnb-tableau\">Tableau</a>",
   '#airbnb-nav .compact-nav summary': 'Sections',
-  '#airbnb-nav .compact-links': '<a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">Projects</a>',
+  "#airbnb-nav .compact-links": "<a href=\"#airbnb-method\">Data</a><a href=\"#airbnb-model\">Model</a><a href=\"#airbnb-checks\">Model checks</a><a href=\"#airbnb-tableau\">Tableau</a><a href=\"../index.html#projects\">Projects</a>",
   '#airbnb-nav .back-link': '← Projects',
   '#airbnb-hero .detail-eyebrow': 'Southern Utah University · Fall 2026',
   '#airbnb-hero h1': 'NYC Airbnb Pricing',
@@ -1477,31 +1477,79 @@ Object.assign(en.copy, {
   '#airbnb-hero .airbnb-two-interval': '95% confidence interval $189.51–$207.85. Approximate 95% individual prediction interval $92–$427.',
   '#airbnb-hero .airbnb-legend-fit span': 'Estimate and 95% confidence interval',
   '#airbnb-hero .airbnb-legend-prediction span': 'Approximate 95% individual prediction interval',
-  '#airbnb-hero .airbnb-chart-note': 'The fitted prices differ by $59.29 per night. The ranges for individual listings overlap substantially.',
-  '#airbnb-method h2': 'How I made the comparison',
-  '#airbnb-method .detail-section-copy': '<p>I used the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I started with 7,100 rows, removed duplicate and private or shared-room records, and excluded listings with missing guest capacity or an invalid price. That left <strong>3,542 entire homes and apartments</strong>.</p><p>In R, I modeled log nightly price using bathroom count, guest capacity, and borough. The log model reduced the uneven residual spread I saw with prices in dollars, though the spread still increased at higher prices. I resampled the listings and refit the model 5,000 times to estimate uncertainty.</p>',
-  '#airbnb-checks h2': 'How the estimate changed',
-  '#airbnb-checks .airbnb-checks-summary': 'The association stayed positive across model checks. It was smaller when I compared listings by neighborhood and accounted for more property features.',
-  '#airbnb-checks .airbnb-checks-limits': 'About 90% of listings were in Brooklyn or Manhattan. The dataset records advertised prices and omits floor area, property condition, and the collection date. These are associations within the sample.',
-  '#airbnb-checks thead th:nth-child(1)': 'Comparison',
-  '#airbnb-checks thead th:nth-child(2)': 'Estimated difference',
-  '#airbnb-checks tbody tr:nth-child(1) th': 'Baseline <span>Same borough and guest capacity</span>',
-  '#airbnb-checks tbody tr:nth-child(2) th': 'One- and two-bath listings only',
-  '#airbnb-checks tbody tr:nth-child(3) th': 'Quadratic model <span>One to two baths, Brooklyn, four guests</span>',
-  '#airbnb-checks tbody tr:nth-child(4) th': 'Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span>',
+  "#airbnb-hero .airbnb-chart-note": "The fitted prices differ by $59.29 per night. The individual intervals overlap substantially and assume constant log-error variance.",
+  "#airbnb-checks .airbnb-checks-summary": "All checks gave a positive association. The estimate barely shifted when I removed unusual listings. It moved more when I changed the comparison or accounted for more listing features.",
+  "#airbnb-checks .airbnb-checks-models": "The quadratic model allows the price gap to change with bathroom count. Its 54.5% estimate is for the Brooklyn example at the top of the page. The model with neighborhood and listing features explained 59.9% of log-price variation on the same rows. Separate interaction checks suggested the gap may vary by borough and capacity, though uneven residual spread makes those tests exploratory.",
+  "#airbnb-checks .airbnb-checks-limits": "The dataset gives asking prices, with no collection date, floor area, property condition, or booking outcomes. These estimates describe associations within the sample.",
+  "#airbnb-checks thead th:nth-child(1)": "Comparison",
+  "#airbnb-checks thead th:nth-child(2)": "Estimated difference",
+  "#airbnb-checks tbody tr:nth-child(1) th": "Baseline <span>Same borough and guest capacity</span>",
+  "#airbnb-checks tbody tr:nth-child(2) th": "One- and two-bath listings only <span>3,359 listings</span>",
+  "#airbnb-checks tbody tr:nth-child(3) th": "Quadratic model <span>One to two baths, Brooklyn, four guests</span>",
+  "#airbnb-checks tbody tr:nth-child(4) th": "Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span>",
   '#airbnb-tableau h2': 'From analysis to Tableau',
   '#airbnb-tableau .detail-section-copy': '<p>In the related ANLY 2500 team project, I documented the dataset, checked reported cleaning counts and data types, and analyzed how prices varied by guest capacity. I led the Tableau dashboard layout and shared filters, and built the worksheet that examined the relationship between review scores and price.</p><p>The dashboard helped users find comparable listings by location, room type, and guest capacity.</p>',
   '#airbnb-footer span': 'Mukun Sun · NYC Airbnb Pricing',
   '#airbnb-footer a': 'Return to projects',
+  "#airbnb-method .airbnb-lead": "<p>I started with the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I focused on entire homes and apartments because private or shared rooms can share bathrooms. I kept half baths, the two zero-bath records, and all positive asking prices for the baseline, then checked whether those choices mattered.</p>",
+  "#airbnb-sample h3": "From raw rows to the model sample",
+  "#airbnb-sample li:nth-child(1) span": "Raw NYC rows",
+  "#airbnb-sample li:nth-child(2) span": "After removing 100 exact duplicates",
+  "#airbnb-sample li:nth-child(3) span": "Entire homes after excluding 3,421 private or shared rooms",
+  "#airbnb-sample li:nth-child(4) span": "After excluding 36 missing guest counts and one negative price",
+  "#airbnb-method-title": "Which listings made the cut?",
+  "#airbnb-eda-price h3": "Distribution of nightly prices",
+  "#airbnb-eda-price .airbnb-units": "Nightly asking price (USD) · Number of listings",
+  "#airbnb-eda-price figcaption": "The median was $165, marked by the dashed line. The middle half ranged from $122 to $225, while the most expensive listing reached $1,975.",
+  "#airbnb-eda-baths h3": "Raw prices by bathroom count",
+  "#airbnb-eda-baths .airbnb-units": "Bathroom count and group size · Nightly price on a log scale",
+  "#airbnb-eda-baths figcaption": "The raw medians were $150 for one bath and $300 for two. Prices overlap, and the two groups contain 3,079 and 280 listings respectively. Each box spans the middle half of its group.",
+  "#airbnb-eda-capacity h3": "Bathrooms and guest capacity",
+  "#airbnb-eda-capacity .airbnb-units": "Bathroom count · Maximum guests · Color indicates listing count",
+  "#airbnb-eda-capacity figcaption": "Bathroom count and capacity were positively correlated (r = 0.53). Brighter cells contain more listings. The color scale is logarithmic.",
+  "#airbnb-eda-borough h3": "Median price by borough",
+  "#airbnb-eda-borough .airbnb-units": "Unadjusted nightly medians (USD) and sample sizes",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(1) .airbnb-borough": "Manhattan",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(2) .airbnb-borough": "Brooklyn",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(3) .airbnb-borough": "Queens",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(4) .airbnb-borough": "Staten Island",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(5) .airbnb-borough": "Bronx",
+  "#airbnb-eda-borough figcaption": "Manhattan and Brooklyn account for about 90% of this sample. Both have higher raw median prices than the other three boroughs.",
+  "#airbnb-explore .airbnb-lead": "<p>The one- and two-bath medians were far apart. Homes with more bathrooms also tended to sleep more people, and typical prices differed by borough. That led me to compare listings at the same guest capacity and within the same borough.</p>",
+  "#airbnb-explore-title": "What the raw data showed",
+  "#airbnb-model-dollar h3": "Residuals from the dollar model",
+  "#airbnb-model-dollar .airbnb-units": "Fitted price (USD) · Actual minus fitted price (USD)",
+  "#airbnb-model-dollar figcaption": "The errors fanned out as fitted prices rose. The lowest fitted price was about −$22.",
+  "#airbnb-model-log h3": "Residuals from the log model",
+  "#airbnb-model-log .airbnb-units": "Fitted log price · Actual minus fitted log price",
+  "#airbnb-model-log figcaption": "On the log scale the fan shape eased. Exponentiating the fitted values gives positive dollar prices. This panel uses log units on both axes.",
+  "#airbnb-model-qq h3": "Normal Q–Q plot",
+  "#airbnb-model-qq .airbnb-units": "Theoretical normal quantiles · Standardized residuals",
+  "#airbnb-model-qq figcaption": "The middle follows the reference line, but both tails bend away. Some listings have unusually large errors.",
+  "#airbnb-model-spread h3": "Residual spread after logging",
+  "#airbnb-model-spread .airbnb-units": "Fitted log price · Square root of absolute standardized residual",
+  "#airbnb-model-spread figcaption": "The smoothed line still trends upward. The log model reduced uneven spread, and some heteroskedasticity remained.",
+  "#airbnb-model .airbnb-lead": "<p>I first fit a regression in dollars with bathroom count, maximum guest capacity, and borough. The residuals were more spread out for higher fitted prices. I kept those predictors and refit the model with the natural log of nightly price.</p><p class=\"airbnb-equation\"><strong>ln(price)</strong> = β₀ + β₁ × bathrooms + β₂ × capacity + borough adjustment</p><p>Brooklyn was the reference borough. The baseline estimates one bathroom coefficient for the full sample and explains 44.1% of the variation in log price.</p>",
+  "#airbnb-model-title": "Why I modeled log price",
+  "#airbnb-bootstrap-draws h3": "Bathroom estimates across 5,000 refits",
+  "#airbnb-bootstrap-draws .airbnb-units": "Estimated price difference per extra bathroom · Number of refits",
+  "#airbnb-bootstrap-draws figcaption": "The solid line marks +42.6%. The dashed bounds enclose the middle 95% of the bootstrap estimates, from +36.0% to +49.7%.",
+  "#airbnb-bootstrap .airbnb-lead": "<p>The bathroom coefficient was about 0.355 on the log scale. Converting with <strong>100 × (exp(β₁) − 1)</strong> gives the estimated percentage difference in fitted geometric mean asking price.</p><p>I sampled whole listing rows with replacement and refit the model 5,000 times. The 2.5th and 97.5th percentiles of those estimates gave the interval. This treats listings as independent, and the dataset has no host ID to account for clustering.</p>",
+  "#airbnb-bootstrap-title": "How I estimated uncertainty",
+  "#airbnb-sensitivity h3": "Estimated bathroom price difference across checks",
+  "#airbnb-sensitivity .airbnb-units": "Percent change in fitted geometric mean price",
+  "#airbnb-checks tbody tr:nth-child(5) th": "Omit the most influential listing",
+  "#airbnb-checks tbody tr:nth-child(6) th": "Omit zero baths or asking prices of $20 or less",
+  "#airbnb-checks-title": "How sensitive was the result?",
 });
 Object.assign(zh.copy, {
   '#projects .project-row--airbnb .project-copy strong': '纽约 Airbnb 房源定价分析',
   '#projects .project-row--airbnb .project-copy span': '用 R 分析 3,542 套整租房源，了解每晚挂牌价与浴室数量、可住人数及所在行政区的关系。',
   '#projects .project-row--airbnb .project-action': '查看案例 <span aria-hidden="true">→</span>',
   '#airbnb-nav .brand': '孙慕坤',
-  '#airbnb-nav .links': '<a href="#airbnb-method">分析方法</a><a href="#airbnb-checks">模型检验</a><a href="#airbnb-tableau">Tableau</a>',
+  "#airbnb-nav .links": "<a href=\"#airbnb-method\">数据</a><a href=\"#airbnb-model\">模型</a><a href=\"#airbnb-checks\">模型检验</a><a href=\"#airbnb-tableau\">Tableau</a>",
   '#airbnb-nav .compact-nav summary': '目录',
-  '#airbnb-nav .compact-links': '<a href="#airbnb-method">分析方法</a><a href="#airbnb-checks">模型检验</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">项目列表</a>',
+  "#airbnb-nav .compact-links": "<a href=\"#airbnb-method\">数据</a><a href=\"#airbnb-model\">模型</a><a href=\"#airbnb-checks\">模型检验</a><a href=\"#airbnb-tableau\">Tableau</a><a href=\"../index.html#projects\">项目列表</a>",
   '#airbnb-nav .back-link': '← 项目列表',
   '#airbnb-hero .detail-eyebrow': '南犹他大学 · 2026 年秋季',
   '#airbnb-hero h1': '纽约 Airbnb 房源定价分析',
@@ -1515,22 +1563,70 @@ Object.assign(zh.copy, {
   '#airbnb-hero .airbnb-two-interval': '95% 置信区间为 189.51 至 207.85 美元。单套房源的近似 95% 预测区间为 92 至 427 美元。',
   '#airbnb-hero .airbnb-legend-fit span': '拟合估计及 95% 置信区间',
   '#airbnb-hero .airbnb-legend-prediction span': '单套房源的近似 95% 预测区间',
-  '#airbnb-hero .airbnb-chart-note': '两组拟合价格每晚相差 59.29 美元，单套房源的预测区间大幅重叠。',
-  '#airbnb-method h2': '我是怎么比较的',
-  '#airbnb-method .detail-section-copy': '<p>我在 MATH 3150 期末项目中使用了 Kaggle Airbnb Price Dataset 的纽约子集。原始数据有 7,100 行。去除重复记录、独立房间和合住房间，并剔除可住人数缺失或价格无效的记录后，剩下 <strong>3,542 套整租房源</strong>。</p><p>我在 R 中用浴室数量、可住人数和行政区对每晚挂牌价的自然对数建模。取对数缓解了原价模型中残差散布不均的问题，但高价房源的残差仍然更分散。我对房源记录进行 5,000 次有放回抽样，每次重新拟合模型来估计不确定性。</p>',
-  '#airbnb-checks h2': '估计值如何变化',
-  '#airbnb-checks .airbnb-checks-summary': '几种模型的结果都呈正相关。把比较细化到街区，并纳入更多房源特征后，估计的价差缩小了。',
-  '#airbnb-checks .airbnb-checks-limits': '约 90% 的房源位于布鲁克林或曼哈顿。数据记录的是挂牌价，缺少房屋面积、房况和采集日期。以上结果描述的是样本内的关联。',
-  '#airbnb-checks thead th:nth-child(1)': '比较方式',
-  '#airbnb-checks thead th:nth-child(2)': '估计价差',
-  '#airbnb-checks tbody tr:nth-child(1) th': '基准模型 <span>同一行政区，可住人数相同</span>',
-  '#airbnb-checks tbody tr:nth-child(2) th': '仅纳入一间或两间浴室的房源',
-  '#airbnb-checks tbody tr:nth-child(3) th': '二次项模型 <span>布鲁克林，可住四人，从一间增至两间浴室</span>',
-  '#airbnb-checks tbody tr:nth-child(4) th': '街区和房源特征 <span>设施数量、房产类型、是否收取清洁费和取消政策</span>',
+  "#airbnb-hero .airbnb-chart-note": "两组拟合价格每晚相差 59.29 美元。单套房源的预测区间大幅重叠，并假设对数误差的方差恒定。",
+  "#airbnb-checks .airbnb-checks-summary": "各项检验的估计均为正。剔除异常房源后结果几乎没变，更换比较范围或加入房源特征时，价差变化更大。",
+  "#airbnb-checks .airbnb-checks-models": "二次项模型允许价差随浴室数量变化。54.5% 对应页面开头的布鲁克林情景。加入街区和房源特征的模型，在同样的样本中解释了 59.9% 的对数价格差异。交互项检验也提示，价差可能因行政区和可住人数而异。由于残差散布不均，这些检验属于探索性分析。",
+  "#airbnb-checks .airbnb-checks-limits": "数据记录的是挂牌价，缺少采集日期、房屋面积、房况和实际订房结果。这些估计描述的是样本内的关联。",
+  "#airbnb-checks thead th:nth-child(1)": "比较方式",
+  "#airbnb-checks thead th:nth-child(2)": "估计价差",
+  "#airbnb-checks tbody tr:nth-child(1) th": "基准模型 <span>同一行政区，可住人数相同</span>",
+  "#airbnb-checks tbody tr:nth-child(2) th": "仅比较一间和两间浴室 <span>3,359 套房源</span>",
+  "#airbnb-checks tbody tr:nth-child(3) th": "二次项模型 <span>布鲁克林，可住四人，从一间到两间浴室</span>",
+  "#airbnb-checks tbody tr:nth-child(4) th": "街区和房源特征 <span>设施数量、房产类型、是否收清洁费和取消政策</span>",
   '#airbnb-tableau h2': '从数据分析到 Tableau',
   '#airbnb-tableau .detail-section-copy': '<p>在相关的 ANLY 2500 团队项目中，我编写了数据字典，核对清洗结果中的记录数和数据类型，并分析可住人数与价格的关系。我主导了 Tableau 仪表板的布局和共享筛选器，并制作了分析评分与价格关系的工作表。</p><p>仪表板帮助用户按地段、房源类型和可住人数筛选可比房源。</p>',
   '#airbnb-footer span': '孙慕坤 · 纽约 Airbnb 房源定价分析',
   '#airbnb-footer a': '返回项目列表',
+  "#airbnb-method .airbnb-lead": "<p>MATH 3150 期末项目使用了 Kaggle Airbnb Price Dataset 的纽约子集。独立房间和合住房间可能共用浴室，所以我只分析整租房源。基准模型保留了半卫、两条零浴室记录和所有正价格，随后检验这些处理是否影响结果。</p>",
+  "#airbnb-sample h3": "从原始数据到建模样本",
+  "#airbnb-sample li:nth-child(1) span": "纽约原始记录",
+  "#airbnb-sample li:nth-child(2) span": "去除 100 条完全重复的记录",
+  "#airbnb-sample li:nth-child(3) span": "排除 3,421 条独立房间或合住记录",
+  "#airbnb-sample li:nth-child(4) span": "排除 36 条可住人数缺失记录和 1 条负价格记录",
+  "#airbnb-method-title": "哪些房源进入了分析？",
+  "#airbnb-eda-price h3": "每晚挂牌价分布",
+  "#airbnb-eda-price .airbnb-units": "每晚挂牌价（美元）· 房源数",
+  "#airbnb-eda-price figcaption": "虚线标出 165 美元的中位数。中间一半的价格在 122 至 225 美元之间，最高挂牌价为 1,975 美元。",
+  "#airbnb-eda-baths h3": "不同浴室数量的原始挂牌价",
+  "#airbnb-eda-baths .airbnb-units": "浴室数量与各组样本数 · 每晚挂牌价（对数刻度）",
+  "#airbnb-eda-baths figcaption": "一间浴室的原始价格中位数为 150 美元，两间为 300 美元。两组价格有重叠，样本分别为 3,079 和 280 套。箱体表示各组中间一半的价格。",
+  "#airbnb-eda-capacity h3": "浴室数量与可住人数",
+  "#airbnb-eda-capacity .airbnb-units": "浴室数量 · 最多可住人数 · 颜色表示房源数",
+  "#airbnb-eda-capacity figcaption": "浴室数量和可住人数呈正相关（r = 0.53）。颜色越亮，房源越多。色阶为对数刻度。",
+  "#airbnb-eda-borough h3": "各行政区挂牌价中位数",
+  "#airbnb-eda-borough .airbnb-units": "未调整的每晚挂牌价中位数（美元）和样本数",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(1) .airbnb-borough": "曼哈顿",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(2) .airbnb-borough": "布鲁克林",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(3) .airbnb-borough": "皇后区",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(4) .airbnb-borough": "史泰登岛",
+  "#airbnb-eda-borough .airbnb-borough-bars div:nth-child(5) .airbnb-borough": "布朗克斯",
+  "#airbnb-eda-borough figcaption": "曼哈顿和布鲁克林合计约占样本的 90%。两地的原始挂牌价中位数均高于另外三个行政区。",
+  "#airbnb-explore .airbnb-lead": "<p>一间和两间浴室的房源，价格中位数相差很大。但浴室多的房源通常也能住更多人，各行政区的价格也不同。因此，下一步要比较同一行政区、可住人数相同的房源。</p>",
+  "#airbnb-explore-title": "先看价格、房型与地段",
+  "#airbnb-model-dollar h3": "原价模型的残差",
+  "#airbnb-model-dollar .airbnb-units": "拟合价（美元）· 实际价减拟合价（美元）",
+  "#airbnb-model-dollar figcaption": "拟合价越高，残差散布越宽。最低拟合价约为负 22 美元。",
+  "#airbnb-model-log h3": "对数模型的残差",
+  "#airbnb-model-log .airbnb-units": "拟合对数价格 · 实际与拟合对数价格之差",
+  "#airbnb-model-log figcaption": "取对数后，扇形有所收窄。对拟合值取指数可还原为正的美元价格。图中两轴都用对数单位。",
+  "#airbnb-model-qq h3": "正态 Q–Q 图",
+  "#airbnb-model-qq .airbnb-units": "理论正态分位数 · 标准化残差",
+  "#airbnb-model-qq figcaption": "中段接近参考线，两端则偏离，说明少数房源的拟合误差较大。",
+  "#airbnb-model-spread h3": "取对数后残差仍有多分散",
+  "#airbnb-model-spread .airbnb-units": "拟合对数价格 · 标准化残差绝对值的平方根",
+  "#airbnb-model-spread figcaption": "平滑线仍然上升。对数转换缓解了残差散布不均，但模型仍有异方差。",
+  "#airbnb-model .airbnb-lead": "<p>我先用浴室数量、最多可住人数和行政区对美元价格做回归。拟合价格越高，残差越分散。于是保留原来的解释变量，把响应变量换成每晚挂牌价的自然对数，再拟合一次。</p><p class=\"airbnb-equation\"><strong>ln（价格）</strong> = β₀ + β₁ × 浴室数量 + β₂ × 可住人数 + 行政区调整项</p><p>布鲁克林是基准行政区。基准模型为全样本估计一个共同的浴室系数，对数价格的样本内解释度为 44.1%。</p>",
+  "#airbnb-model-title": "为什么对价格取对数？",
+  "#airbnb-bootstrap-draws h3": "5,000 次重拟合得到的浴室价差",
+  "#airbnb-bootstrap-draws .airbnb-units": "每多一间浴室的估计价差 · 重拟合次数",
+  "#airbnb-bootstrap-draws figcaption": "实线标出 +42.6%。虚线之间为重抽样结果中间的 95%，范围为 +36.0% 至 +49.7%。",
+  "#airbnb-bootstrap .airbnb-lead": "<p>浴室的回归系数在对数尺度上约为 0.355。用 <strong>100 × (exp(β₁) − 1)</strong> 换算，就能得到拟合挂牌价几何均值的百分比差异。</p><p>我以整条房源记录为单位做有放回重抽样，并重拟合 5,000 次。取估计值的第 2.5 和 97.5 百分位得到区间。这个做法把房源视为彼此独立，数据也没有房东 ID 来识别同一房东名下的房源。</p>",
+  "#airbnb-bootstrap-title": "如何估计不确定性？",
+  "#airbnb-sensitivity h3": "不同检验下的浴室价差估计",
+  "#airbnb-sensitivity .airbnb-units": "拟合挂牌价几何均值的百分比差异",
+  "#airbnb-checks tbody tr:nth-child(5) th": "剔除对模型影响最大的房源",
+  "#airbnb-checks tbody tr:nth-child(6) th": "剔除零浴室或挂牌价不超过 20 美元的房源",
+  "#airbnb-checks-title": "换一种比较方法，结果差多少？",
 });
 en.metadata.airbnb = {
   title: 'NYC Airbnb Pricing | Mukun Sun',
@@ -1553,6 +1649,71 @@ Object.assign(zh.attributes, {
   '#airbnb-nav .lang-switch': { 'aria-label': '语言' },
   '#airbnb-nav .compact-nav summary': { 'aria-label': '打开项目导航' },
   '#airbnb-nav .compact-links': { 'aria-label': '项目目录' },
+});
+
+Object.assign(en.attributes, {
+  "#airbnb-eda-price img": {
+    "alt": "Histogram of 3,542 prices in $50 bins, heavily concentrated below $300, with a long tail approaching $2,000."
+  },
+  "#airbnb-eda-baths img": {
+    "alt": "Box plots for six bathroom groups. The one- and two-bath boxes overlap. Sample sizes from left to right are 3, 3,079, 85, 280, 48, and 47."
+  },
+  "#airbnb-eda-capacity img": {
+    "alt": "Heatmap of bathroom count and guest capacity. The three largest cells are one-bath listings that sleep two, four, or three guests."
+  },
+  "#airbnb-model-dollar img": {
+    "alt": "Scatter plot of dollar residuals that spreads out as fitted price increases. A dashed horizontal line marks zero and a solid line shows the smoothed trend."
+  },
+  "#airbnb-model-log img": {
+    "alt": "Scatter plot of log-price residuals against fitted log price. The smoothed line lies near zero for most observations."
+  },
+  "#airbnb-model-qq img": {
+    "alt": "The lower tail bends below the normal reference line and the upper tail bends above it."
+  },
+  "#airbnb-model-spread img": {
+    "alt": "Scale-location scatter plot. The orange smooth rises as fitted log price increases."
+  },
+  "#airbnb-bootstrap-draws img": {
+    "alt": "Bootstrap histogram centered near 43%. The highlighted interval spans 36.0% to 49.7%, with the original estimate at 42.6%."
+  },
+  "#airbnb-dialog": {
+    "aria-label": "Enlarged chart"
+  },
+  "#airbnb-dialog .dialog-close": {
+    "aria-label": "Close chart"
+  }
+});
+Object.assign(zh.attributes, {
+  "#airbnb-eda-price img": {
+    "alt": "3,542 套房源的价格直方图，每组间隔 50 美元。大部分房源低于 300 美元，右侧长尾接近 2,000 美元。"
+  },
+  "#airbnb-eda-baths img": {
+    "alt": "六组浴室数量的箱线图。一间和两间浴室的箱体有重叠。从左至右的样本数分别为 3、3,079、85、280、48 和 47。"
+  },
+  "#airbnb-eda-capacity img": {
+    "alt": "浴室数量和可住人数的热力图。房源最多的三个组合都是一间浴室，分别可住两人、四人和三人。"
+  },
+  "#airbnb-model-dollar img": {
+    "alt": "原价残差散点图。拟合价升高时散点呈扇形散开。虚线表示零，实线表示平滑趋势。"
+  },
+  "#airbnb-model-log img": {
+    "alt": "对数价格残差与拟合对数价格的散点图。多数观测范围内，平滑趋势线接近零。"
+  },
+  "#airbnb-model-qq img": {
+    "alt": "低端残差向下偏离正态参考线，高端残差向上偏离。"
+  },
+  "#airbnb-model-spread img": {
+    "alt": "尺度位置散点图。随着拟合对数价格升高，橙色平滑线逐渐上升。"
+  },
+  "#airbnb-bootstrap-draws img": {
+    "alt": "重抽样直方图的中心在约 43%。高亮区间为 36.0% 至 49.7%，原模型估计值为 42.6%。"
+  },
+  "#airbnb-dialog": {
+    "aria-label": "放大的图表"
+  },
+  "#airbnb-dialog .dialog-close": {
+    "aria-label": "关闭图表"
+  }
 });
 
 export const LANGUAGES = { en, zh };
