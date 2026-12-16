@@ -1,7 +1,7 @@
 export const DEFAULT_LANGUAGE = 'en';
 export const STORAGE_KEY = 'portfolio-language';
 export const I18N_CACHE_KEY = '20261121-resume';
-export const PAGE_KEYS = ['home', 'vertex', 'teaching', 'campus', 'hotel', 'visual', 'music', 'photography', 'travel', 'xinyuyou', 'tutoring', 'microloud'];
+export const PAGE_KEYS = ['home', 'vertex', 'teaching', 'campus', 'hotel', 'visual', 'music', 'photography', 'travel', 'xinyuyou', 'tutoring', 'microloud', 'airbnb'];
 
 const en = {
   title: 'Mukun Sun | Website',
@@ -498,7 +498,7 @@ const en = {
         <ul class="community-list" aria-label="Community themes"><li>Consumer technology</li><li>Smart home</li><li>Gaming</li><li>Programming</li><li>Finance</li><li>Food &amp; drink</li><li>Parenting</li><li>Mental health</li><li>Relationships</li><li>Careers</li></ul>
       </div>`,
     '#projects .stitle': 'Projects',
-    '#projects .section-intro': "An AI tool in development, campus campaign leadership, and selected event and visual work.",
+    '#projects .section-intro': "Data analysis, an AI tool in development, and selected campaign, event, and visual work.",
     '#projects .project-row--campus .project-copy strong': "Campus Welcome &amp; New Year Events",
     '#projects .project-row--campus .project-copy span': "Led a 22-person team planning and publishing social content. Top-performing event posts reached 8,000+ people, with up to 19,000 impressions.",
     '#projects .project-row--campus .project-action': 'View project <span aria-hidden="true">→</span>',
@@ -1074,7 +1074,7 @@ const zh = {
         <ul class="community-list" aria-label="社区主题"><li>消费科技</li><li>智能家居</li><li>游戏</li><li>编程</li><li>金融</li><li>食品饮料</li><li>母婴</li><li>心理健康</li><li>家庭关系</li><li>职业发展</li></ul>
       </div>`,
     '#projects .stitle': '项目',
-    '#projects .section-intro': "开发中的 AI 工具、校园活动宣传统筹，以及活动与视觉作品精选。",
+    '#projects .section-intro': "数据分析、开发中的 AI 工具，以及推广、活动与视觉作品精选。",
     '#projects .project-row--campus .project-copy strong': "校园迎新与新年活动",
     '#projects .project-row--campus .project-copy span': "带领 22 人宣传团队，统筹社交平台内容策划与发布。表现最好的活动帖子触达 8,000 多人，最高获得 19,000 次展示。",
     '#projects .project-row--campus .project-action': '查看项目 <span aria-hidden="true">→</span>',
@@ -1454,6 +1454,105 @@ Object.assign(zh.copy, {
   "#edu .credential-list .credential-issued--sep": "2026 年 9 月",
   "#edu .credential-list .credential-issued--oct": "2026 年 10 月",
   "#edu .credential-list .credential-issued--nov": "2026 年 11 月"
+});
+
+Object.assign(en.copy, {
+  '#projects .project-row--airbnb .project-copy strong': 'NYC Airbnb Pricing',
+  '#projects .project-row--airbnb .project-copy span': 'Analyzed 3,542 entire-home listings in R to see how nightly asking prices vary with bathroom count, guest capacity, and borough.',
+  '#projects .project-row--airbnb .project-action': 'View case study <span aria-hidden="true">→</span>',
+  '#airbnb-nav .brand': 'Mukun Sun',
+  '#airbnb-nav .links': '<a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a>',
+  '#airbnb-nav .compact-nav summary': 'Sections',
+  '#airbnb-nav .compact-links': '<a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">Projects</a>',
+  '#airbnb-nav .back-link': '← Projects',
+  '#airbnb-hero .detail-eyebrow': 'Southern Utah University · Fall 2026',
+  '#airbnb-hero h1': 'NYC Airbnb Pricing',
+  '#airbnb-hero .detail-deck': 'How does the nightly asking price vary with an extra bathroom when two entire homes sleep the same number of guests and are in the same borough?',
+  '#airbnb-hero .airbnb-estimate p': 'Higher fitted geometric mean nightly asking price per additional bathroom. The 95% bootstrap confidence interval was +36.0% to +49.7%.',
+  '#airbnb-chart-title': 'A four-guest stay in Brooklyn',
+  '#airbnb-hero .airbnb-chart-unit': 'Fitted nightly asking prices in USD',
+  '#airbnb-hero .airbnb-one-bath': '1 bath',
+  '#airbnb-hero .airbnb-two-baths': '2 baths',
+  '#airbnb-hero .airbnb-one-interval': '95% confidence interval $136.53–$142.06. Approximate 95% individual prediction interval $65–$299.',
+  '#airbnb-hero .airbnb-two-interval': '95% confidence interval $189.51–$207.85. Approximate 95% individual prediction interval $92–$427.',
+  '#airbnb-hero .airbnb-legend-fit span': 'Estimate and 95% confidence interval',
+  '#airbnb-hero .airbnb-legend-prediction span': 'Approximate 95% individual prediction interval',
+  '#airbnb-hero .airbnb-chart-note': 'The fitted prices differ by $59.29 per night. The ranges for individual listings overlap substantially.',
+  '#airbnb-method h2': 'How I made the comparison',
+  '#airbnb-method .detail-section-copy': '<p>I used the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I started with 7,100 rows, removed duplicate and private or shared-room records, and excluded listings with missing guest capacity or an invalid price. That left <strong>3,542 entire homes and apartments</strong>.</p><p>In R, I modeled log nightly price using bathroom count, guest capacity, and borough. The log model reduced the uneven residual spread I saw with prices in dollars, though the spread still increased at higher prices. I resampled the listings and refit the model 5,000 times to estimate uncertainty.</p>',
+  '#airbnb-checks h2': 'How the estimate changed',
+  '#airbnb-checks .airbnb-checks-summary': 'The association stayed positive across model checks. It was smaller when I compared listings by neighborhood and accounted for more property features.',
+  '#airbnb-checks .airbnb-checks-limits': 'About 90% of listings were in Brooklyn or Manhattan. The dataset records advertised prices and omits floor area, property condition, and the collection date. These are associations within the sample.',
+  '#airbnb-checks thead th:nth-child(1)': 'Comparison',
+  '#airbnb-checks thead th:nth-child(2)': 'Estimated difference',
+  '#airbnb-checks tbody tr:nth-child(1) th': 'Baseline <span>Same borough and guest capacity</span>',
+  '#airbnb-checks tbody tr:nth-child(2) th': 'One- and two-bath listings only',
+  '#airbnb-checks tbody tr:nth-child(3) th': 'Quadratic model <span>One to two baths, Brooklyn, four guests</span>',
+  '#airbnb-checks tbody tr:nth-child(4) th': 'Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span>',
+  '#airbnb-tableau h2': 'From analysis to Tableau',
+  '#airbnb-tableau .detail-section-copy': '<p>In the related ANLY 2500 team project, I documented the dataset, checked reported cleaning counts and data types, and analyzed how prices varied by guest capacity. I led the Tableau dashboard layout and shared filters, and built the worksheet that examined the relationship between review scores and price.</p><p>The dashboard helped users find comparable listings by location, room type, and guest capacity.</p>',
+  '#airbnb-footer span': 'Mukun Sun · NYC Airbnb Pricing',
+  '#airbnb-footer a': 'Return to projects',
+});
+Object.assign(zh.copy, {
+  '#projects .project-row--airbnb .project-copy strong': '纽约 Airbnb 房源定价分析',
+  '#projects .project-row--airbnb .project-copy span': '用 R 分析 3,542 套整租房源，了解每晚挂牌价与浴室数量、可住人数及所在行政区的关系。',
+  '#projects .project-row--airbnb .project-action': '查看案例 <span aria-hidden="true">→</span>',
+  '#airbnb-nav .brand': '孙慕坤',
+  '#airbnb-nav .links': '<a href="#airbnb-method">分析方法</a><a href="#airbnb-checks">模型检验</a><a href="#airbnb-tableau">Tableau</a>',
+  '#airbnb-nav .compact-nav summary': '目录',
+  '#airbnb-nav .compact-links': '<a href="#airbnb-method">分析方法</a><a href="#airbnb-checks">模型检验</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">项目列表</a>',
+  '#airbnb-nav .back-link': '← 项目列表',
+  '#airbnb-hero .detail-eyebrow': '南犹他大学 · 2026 年秋季',
+  '#airbnb-hero h1': '纽约 Airbnb 房源定价分析',
+  '#airbnb-hero .detail-deck': '同一行政区内、可住人数相同的两套整租房源，多一间浴室，每晚挂牌价相差多少？',
+  '#airbnb-hero .airbnb-estimate p': '每多一间浴室，模型拟合的每晚挂牌价几何均值高出 42.6%。95% 自助法置信区间为 +36.0% 至 +49.7%。',
+  '#airbnb-chart-title': '布鲁克林可住四人的房源',
+  '#airbnb-hero .airbnb-chart-unit': '模型拟合的每晚挂牌价（美元）',
+  '#airbnb-hero .airbnb-one-bath': '1 间浴室',
+  '#airbnb-hero .airbnb-two-baths': '2 间浴室',
+  '#airbnb-hero .airbnb-one-interval': '95% 置信区间为 136.53 至 142.06 美元。单套房源的近似 95% 预测区间为 65 至 299 美元。',
+  '#airbnb-hero .airbnb-two-interval': '95% 置信区间为 189.51 至 207.85 美元。单套房源的近似 95% 预测区间为 92 至 427 美元。',
+  '#airbnb-hero .airbnb-legend-fit span': '拟合估计及 95% 置信区间',
+  '#airbnb-hero .airbnb-legend-prediction span': '单套房源的近似 95% 预测区间',
+  '#airbnb-hero .airbnb-chart-note': '两组拟合价格每晚相差 59.29 美元，单套房源的预测区间大幅重叠。',
+  '#airbnb-method h2': '我是怎么比较的',
+  '#airbnb-method .detail-section-copy': '<p>我在 MATH 3150 期末项目中使用了 Kaggle Airbnb Price Dataset 的纽约子集。原始数据有 7,100 行。去除重复记录、独立房间和合住房间，并剔除可住人数缺失或价格无效的记录后，剩下 <strong>3,542 套整租房源</strong>。</p><p>我在 R 中用浴室数量、可住人数和行政区对每晚挂牌价的自然对数建模。取对数缓解了原价模型中残差散布不均的问题，但高价房源的残差仍然更分散。我对房源记录进行 5,000 次有放回抽样，每次重新拟合模型来估计不确定性。</p>',
+  '#airbnb-checks h2': '估计值如何变化',
+  '#airbnb-checks .airbnb-checks-summary': '几种模型的结果都呈正相关。把比较细化到街区，并纳入更多房源特征后，估计的价差缩小了。',
+  '#airbnb-checks .airbnb-checks-limits': '约 90% 的房源位于布鲁克林或曼哈顿。数据记录的是挂牌价，缺少房屋面积、房况和采集日期。以上结果描述的是样本内的关联。',
+  '#airbnb-checks thead th:nth-child(1)': '比较方式',
+  '#airbnb-checks thead th:nth-child(2)': '估计价差',
+  '#airbnb-checks tbody tr:nth-child(1) th': '基准模型 <span>同一行政区，可住人数相同</span>',
+  '#airbnb-checks tbody tr:nth-child(2) th': '仅纳入一间或两间浴室的房源',
+  '#airbnb-checks tbody tr:nth-child(3) th': '二次项模型 <span>布鲁克林，可住四人，从一间增至两间浴室</span>',
+  '#airbnb-checks tbody tr:nth-child(4) th': '街区和房源特征 <span>设施数量、房产类型、是否收取清洁费和取消政策</span>',
+  '#airbnb-tableau h2': '从数据分析到 Tableau',
+  '#airbnb-tableau .detail-section-copy': '<p>在相关的 ANLY 2500 团队项目中，我编写了数据字典，核对清洗结果中的记录数和数据类型，并分析可住人数与价格的关系。我主导了 Tableau 仪表板的布局和共享筛选器，并制作了分析评分与价格关系的工作表。</p><p>仪表板帮助用户按地段、房源类型和可住人数筛选可比房源。</p>',
+  '#airbnb-footer span': '孙慕坤 · 纽约 Airbnb 房源定价分析',
+  '#airbnb-footer a': '返回项目列表',
+});
+en.metadata.airbnb = {
+  title: 'NYC Airbnb Pricing | Mukun Sun',
+  description: 'An R analysis of 3,542 NYC Airbnb listings compares nightly asking prices by bathroom count, guest capacity, and borough.',
+  imageAlt: 'NYC Airbnb pricing case study, with model estimates of $139.26 for one bath and $198.55 for two in Brooklyn.',
+};
+zh.metadata.airbnb = {
+  title: '纽约 Airbnb 房源定价分析 | 孙慕坤',
+  description: '用 R 分析 3,542 套纽约 Airbnb 整租房源的挂牌价，比较浴室数量、可住人数和行政区与价格的关系。',
+  imageAlt: '纽约 Airbnb 房源定价案例。布鲁克林房源的每晚拟合价格为一间浴室 139.26 美元，两间浴室 198.55 美元。',
+};
+en.navLabels.airbnb = 'Project navigation';
+zh.navLabels.airbnb = '项目导航';
+Object.assign(en.attributes, {
+  '#airbnb-nav .lang-switch': { 'aria-label': 'Language' },
+  '#airbnb-nav .compact-nav summary': { 'aria-label': 'Open project navigation' },
+  '#airbnb-nav .compact-links': { 'aria-label': 'Project sections' },
+});
+Object.assign(zh.attributes, {
+  '#airbnb-nav .lang-switch': { 'aria-label': '语言' },
+  '#airbnb-nav .compact-nav summary': { 'aria-label': '打开项目导航' },
+  '#airbnb-nav .compact-links': { 'aria-label': '项目目录' },
 });
 
 export const LANGUAGES = { en, zh };

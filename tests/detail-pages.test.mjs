@@ -9,6 +9,7 @@ const home = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const routes = [
   ['projects/suu-tutoring-center.html', 'tutoring'],
   ['projects/microloud.html', 'microloud'],
+  ['projects/nyc-airbnb.html', 'airbnb'],
   ['projects/campus-campaign.html', 'campus'],
   ['projects/hotel-jazz.html', 'hotel'],
   ['projects/visual-work.html', 'visual'],
@@ -31,7 +32,7 @@ test('every second-layer route has the shared bilingual shell', async () => {
     const shellVersion = key === 'travel' ? '20261024-travel' : '20260930-preview';
     assert.match(html, /href="(?:\.\.\/)?detail\.css\?v=20261210-serif"/);
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?detail\\.js\\?v=' + shellVersion + '"'));
-    const languageVersion = '20261121-resume';
+    const languageVersion = key === 'airbnb' ? '20261215-airbnb' : '20261121-resume';
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?i18n\\.js\\?v=' + languageVersion + '"'));
     assert.equal((html.match(/i18n\.js\?v=/g) ?? []).length, 1, `${path}: one i18n module instance`);
     assert.match(html, /data-lang="en"/);
@@ -286,12 +287,12 @@ test('detail routes expose no-JS content and mount live reveal hooks', async () 
     const sections = html.match(/<section class="[^"]*\bdetail-section\b[^"]*"[^>]*>/g) ?? [];
     const media = html.match(/<figure class="[^"]*\bdetail-media\b[^"]*"[^>]*>/g) ?? [];
     if (key !== 'travel') assert.ok(sections.length > 0, `${path}: sections`);
-    if (['travel', 'microloud'].includes(key)) assert.equal(media.length, 0, `${path}: no gallery figures`);
+    if (['travel', 'microloud', 'airbnb'].includes(key)) assert.equal(media.length, 0, `${path}: no gallery figures`);
     else assert.ok(media.length > 0, `${path}: media`);
     assert.equal(sections.every((tag) => tag.includes('data-reveal')), true, `${path}: section reveals`);
     if (key !== 'tutoring') assert.equal(media.every((tag) => tag.includes('data-reveal="media"')), true, `${path}: media reveals`);
     assert.match(html, /root\.className=root\.className\.replace\('no-js','js'\)/);
-    if (!['tutoring', 'microloud'].includes(key)) {
+    if (!['tutoring', 'microloud', 'airbnb'].includes(key)) {
       assert.match(html, new RegExp(`<dialog class="image-dialog" id="${key}-dialog"`));
       assert.match(html, /data-dialog-close/);
     }

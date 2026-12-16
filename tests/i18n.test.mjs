@@ -47,7 +47,7 @@ test('both languages cover the same selector set and corrected facts', () => {
 });
 
 test('each translation selector is rooted in its intended route', async () => {
-  const [home, vertex, teaching, campus, hotel, visual, music, photography, travel, xinyuyou, tutoring, microloud] = await Promise.all([
+  const [home, vertex, teaching, campus, hotel, visual, music, photography, travel, xinyuyou, tutoring, microloud, airbnb] = await Promise.all([
     readFile(new URL('../index.html', import.meta.url), 'utf8'),
     readFile(new URL('../projects/vertex-reddit.html', import.meta.url), 'utf8'),
     readFile(new URL('../projects/suu-teaching-assistant.html', import.meta.url), 'utf8'),
@@ -60,6 +60,7 @@ test('each translation selector is rooted in its intended route', async () => {
     readFile(new URL('../projects/xinyuyou.html', import.meta.url), 'utf8'),
     readFile(new URL('../projects/suu-tutoring-center.html', import.meta.url), 'utf8'),
     readFile(new URL('../projects/microloud.html', import.meta.url), 'utf8'),
+    readFile(new URL('../projects/nyc-airbnb.html', import.meta.url), 'utf8'),
   ]);
   const selectors = new Set([
     ...Object.keys(LANGUAGES.en.copy),
@@ -78,9 +79,11 @@ test('each translation selector is rooted in its intended route', async () => {
     xinyuyou: createStaticSelectorDocument(xinyuyou),
     tutoring: createStaticSelectorDocument(tutoring),
     microloud: createStaticSelectorDocument(microloud),
+    airbnb: createStaticSelectorDocument(airbnb),
   };
   for (const selector of selectors) {
-    const route = selector.startsWith('#microloud-') ? 'microloud'
+    const route = selector.startsWith('#airbnb-') ? 'airbnb'
+      : selector.startsWith('#microloud-') ? 'microloud'
       : selector.startsWith('#tutoring-') ? 'tutoring'
       : selector.startsWith('#vertex-') ? 'vertex'
       : selector.startsWith('#teaching-') ? 'teaching'
@@ -305,7 +308,7 @@ test('footer, language, proof, and compact-navigation labels are bilingual', () 
 });
 
 test('language module declares all public page keys and the shared cache key', () => {
-  assert.deepEqual(PAGE_KEYS, ['home', 'vertex', 'teaching', 'campus', 'hotel', 'visual', 'music', 'photography', 'travel', 'xinyuyou', 'tutoring', 'microloud']);
+  assert.deepEqual(PAGE_KEYS, ['home', 'vertex', 'teaching', 'campus', 'hotel', 'visual', 'music', 'photography', 'travel', 'xinyuyou', 'tutoring', 'microloud', 'airbnb']);
   assert.equal(I18N_CACHE_KEY, '20261121-resume');
 });
 
@@ -316,6 +319,7 @@ test('homepage dictionaries own the approved first-layer selectors', () => {
     '.hero-primary',
     '#edu .edu-tools',
     '#experience .experience-row--vertex .experience-proofline',
+    '#projects .project-row--airbnb .project-copy strong',
     '#projects .project-row--microloud .project-copy strong',
     '#projects .project-row--campus .project-copy strong',
     '#projects .project-row--hotel .project-copy strong',
@@ -449,5 +453,5 @@ test('page exposes a bilingual control and direct outside-work gateway media', a
   assert.equal(LANGUAGES.en.attributes[portrait].alt, 'Portrait of Mukun Sun');
   assert.equal(LANGUAGES.zh.attributes[portrait].alt, '孙慕坤肖像');
   assert.doesNotMatch(html, /<details class="visual-archive"/);
-  assert.match(html, /src="i18n\.js\?v=20261202-type"/);
+  assert.match(html, /src="i18n\.js\?v=20261215-airbnb"/);
 });

@@ -35,14 +35,15 @@ test('homepage name uses a restrained display scale', () => {
   assert.ok(Number(rule[3]) <= 136, 'desktop title remains understated');
 });
 
-test('homepage exposes four second-layer work routes', () => {
+test('homepage exposes five second-layer work routes', () => {
   for (const href of [
+    'projects/nyc-airbnb.html',
     'projects/microloud.html',
     'projects/campus-campaign.html',
     'projects/hotel-jazz.html',
     'projects/visual-work.html',
   ]) assert.match(home, new RegExp(`href="${href}"`));
-  assert.equal((home.match(/class="project-row/g) ?? []).length, 4);
+  assert.equal((home.match(/class="project-row/g) ?? []).length, 5);
   assert.doesNotMatch(home, /<details class="project-row/);
 });
 

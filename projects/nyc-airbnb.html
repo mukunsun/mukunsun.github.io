@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-language="en" data-page="airbnb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171411">
+  <title>NYC Airbnb Pricing | Mukun Sun</title>
+  <meta name="description" content="An R analysis of 3,542 NYC Airbnb listings compares nightly asking prices by bathroom count, guest capacity, and borough.">
+  <link rel="canonical" href="https://mukunsun.com/projects/nyc-airbnb.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mukunsun.com/projects/nyc-airbnb.html">
+  <meta property="og:title" content="NYC Airbnb Pricing | Mukun Sun">
+  <meta property="og:description" content="An R analysis of 3,542 NYC Airbnb listings compares nightly asking prices by bathroom count, guest capacity, and borough.">
+  <meta property="og:image" content="https://mukunsun.com/assets/project/nyc-airbnb/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NYC Airbnb pricing case study, with model estimates of $139.26 for one bath and $198.55 for two in Brooklyn.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>(function(root){root.className=root.className.replace('no-js','js');if(window.matchMedia&&window.matchMedia('(min-width: 40.001rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)root.classList.add('motion-detail');})(document.documentElement);</script>
+  <script src="../theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&amp;family=Noto+Serif+SC:wght@200..900&amp;family=Fragment+Mono:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../detail.css?v=20261210-serif">
+  <link rel="stylesheet" href="../assets/project/nyc-airbnb/case.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <nav class="detail-nav" id="airbnb-nav" aria-label="Project navigation">
+    <a class="brand" href="../index.html">Mukun Sun</a>
+    <div class="nav-actions">
+      <div class="links"><a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a></div>
+      <details class="compact-nav">
+        <summary aria-label="Open project navigation">Sections</summary>
+        <div class="compact-links" role="navigation" aria-label="Project sections"><a href="#airbnb-method">Method</a><a href="#airbnb-checks">Model checks</a><a href="#airbnb-tableau">Tableau</a><a href="../index.html#projects">Projects</a></div>
+      </details>
+      <a class="back-link" href="../index.html#projects">← Projects</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="active" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="detail-wrap">
+    <header class="detail-hero" id="airbnb-hero" data-reveal>
+      <div class="detail-hero-copy">
+        <p class="detail-eyebrow">Southern Utah University · Fall 2026</p>
+        <h1>NYC Airbnb Pricing</h1>
+        <p class="detail-deck">How does the nightly asking price vary with an extra bathroom when two entire homes sleep the same number of guests and are in the same borough?</p>
+        <div class="airbnb-estimate">
+          <strong>+42.6%</strong>
+          <p>Higher fitted geometric mean nightly asking price per additional bathroom. The 95% bootstrap confidence interval was +36.0% to +49.7%.</p>
+        </div>
+      </div>
+
+      <figure class="airbnb-chart" aria-labelledby="airbnb-chart-title">
+        <figcaption>
+          <h2 id="airbnb-chart-title">A four-guest stay in Brooklyn</h2>
+          <p class="airbnb-chart-unit">Fitted nightly asking prices in USD</p>
+        </figcaption>
+        <div class="airbnb-plot">
+          <div class="airbnb-chart-row">
+            <div class="airbnb-chart-label"><span class="airbnb-one-bath">1 bath</span><strong>$139.26</strong></div>
+            <span class="visually-hidden airbnb-one-interval">95% confidence interval $136.53–$142.06. Approximate 95% individual prediction interval $65–$299.</span>
+            <div class="airbnb-track" style="--low:14.444%;--high:66.444%;--ci-low:30.34%;--ci-high:31.569%;--estimate:30.947%" aria-hidden="true">
+              <span class="airbnb-prediction"></span><span class="airbnb-confidence"></span><span class="airbnb-point"></span>
+            </div>
+          </div>
+          <div class="airbnb-chart-row">
+            <div class="airbnb-chart-label"><span class="airbnb-two-baths">2 baths</span><strong>$198.55</strong></div>
+            <span class="visually-hidden airbnb-two-interval">95% confidence interval $189.51–$207.85. Approximate 95% individual prediction interval $92–$427.</span>
+            <div class="airbnb-track" style="--low:20.444%;--high:94.889%;--ci-low:42.113%;--ci-high:46.189%;--estimate:44.122%" aria-hidden="true">
+              <span class="airbnb-prediction"></span><span class="airbnb-confidence"></span><span class="airbnb-point"></span>
+            </div>
+          </div>
+          <div class="airbnb-axis" aria-hidden="true"><span>$0</span><span>$150</span><span>$300</span><span>$450</span></div>
+        </div>
+        <ul class="airbnb-legend">
+          <li class="airbnb-legend-fit"><span>Estimate and 95% confidence interval</span></li>
+          <li class="airbnb-legend-prediction"><span>Approximate 95% individual prediction interval</span></li>
+        </ul>
+        <p class="airbnb-chart-note">The fitted prices differ by $59.29 per night. The ranges for individual listings overlap substantially.</p>
+      </figure>
+    </header>
+
+    <section class="detail-section" id="airbnb-method" aria-labelledby="airbnb-method-title" data-reveal>
+      <h2 id="airbnb-method-title">How I made the comparison</h2>
+      <div class="detail-section-copy">
+        <p>I used the NYC subset of the Kaggle Airbnb Price Dataset for my MATH 3150 final project. I started with 7,100 rows, removed duplicate and private or shared-room records, and excluded listings with missing guest capacity or an invalid price. That left <strong>3,542 entire homes and apartments</strong>.</p>
+        <p>In R, I modeled log nightly price using bathroom count, guest capacity, and borough. The log model reduced the uneven residual spread I saw with prices in dollars, though the spread still increased at higher prices. I resampled the listings and refit the model 5,000 times to estimate uncertainty.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="airbnb-checks" aria-labelledby="airbnb-checks-title" data-reveal>
+      <h2 id="airbnb-checks-title">How the estimate changed</h2>
+      <div class="detail-section-copy">
+        <p class="airbnb-checks-summary">The association stayed positive across model checks. It was smaller when I compared listings by neighborhood and accounted for more property features.</p>
+        <table class="airbnb-table">
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Estimated difference</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Baseline <span>Same borough and guest capacity</span></th><td>+42.6%</td></tr>
+            <tr><th scope="row">One- and two-bath listings only</th><td>+52.1%</td></tr>
+            <tr><th scope="row">Quadratic model <span>One to two baths, Brooklyn, four guests</span></th><td>+54.5%</td></tr>
+            <tr><th scope="row">Neighborhood and listing features <span>Amenities, property type, cleaning fee, and cancellation policy</span></th><td>+36.6%</td></tr>
+          </tbody>
+        </table>
+        <p class="airbnb-checks-limits">About 90% of listings were in Brooklyn or Manhattan. The dataset records advertised prices and omits floor area, property condition, and the collection date. These are associations within the sample.</p>
+      </div>
+    </section>
+
+    <section class="detail-section" id="airbnb-tableau" aria-labelledby="airbnb-tableau-title" data-reveal>
+      <h2 id="airbnb-tableau-title">From analysis to Tableau</h2>
+      <div class="detail-section-copy">
+        <p>In the related ANLY 2500 team project, I documented the dataset, checked reported cleaning counts and data types, and analyzed how prices varied by guest capacity. I led the Tableau dashboard layout and shared filters, and built the worksheet that examined the relationship between review scores and price.</p>
+        <p>The dashboard helped users find comparable listings by location, room type, and guest capacity.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="airbnb-footer"><span>Mukun Sun · NYC Airbnb Pricing</span><a href="../index.html#projects">Return to projects</a></footer>
+  <script type="module" src="../i18n.js?v=20261215-airbnb"></script>
+  <script type="module" src="../detail.js?v=20260930-preview"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ const pages = [
   ['photography.html', 'https://mukunsun.com/photography.html'],
   ['travel.html', 'https://mukunsun.com/travel.html'],
   ['projects/campus-campaign.html', 'https://mukunsun.com/projects/campus-campaign.html'],
+  ['projects/nyc-airbnb.html', 'https://mukunsun.com/projects/nyc-airbnb.html'],
   ['projects/microloud.html', 'https://mukunsun.com/projects/microloud.html'],
   ['projects/suu-tutoring-center.html', 'https://mukunsun.com/projects/suu-tutoring-center.html'],
   ['projects/hotel-jazz.html', 'https://mukunsun.com/projects/hotel-jazz.html'],
