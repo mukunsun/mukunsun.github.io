@@ -32,7 +32,7 @@ test('every second-layer route has the shared bilingual shell', async () => {
     const shellVersion = key === 'travel' ? '20261024-travel' : '20260930-preview';
     assert.match(html, /href="(?:\.\.\/)?detail\.css\?v=20261210-serif"/);
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?detail\\.js\\?v=' + shellVersion + '"'));
-    const languageVersion = key === 'airbnb' ? '20261215-airbnb-charts' : '20261121-resume';
+    const languageVersion = key === 'airbnb' ? '20261215-airbnb-charts' : 'detail-copy';
     assert.match(html, new RegExp('src="(?:\\.\\.\\/)?i18n\\.js\\?v=' + languageVersion + '"'));
     assert.equal((html.match(/i18n\.js\?v=/g) ?? []).length, 1, `${path}: one i18n module instance`);
     assert.match(html, /data-lang="en"/);
@@ -243,7 +243,7 @@ test('photography presents consistent orientation frames while full sources rema
 
 test('photography gallery uses a full-width heading band above the image sequence', async () => {
   const photography = await readFile(new URL('../photography.html', import.meta.url), 'utf8');
-  assert.match(photography, /id="photography-gallery"[\s\S]*?class="photography-gallery-head"[\s\S]*?id="photography-gallery-title"[\s\S]*?class="photography-intro"[\s\S]*?class="photography-gallery-body"[\s\S]*?class="photography-sequence"/);
+  assert.match(photography, /id="photography-gallery"[\s\S]*?class="photography-gallery-head"[\s\S]*?id="photography-gallery-title"[\s\S]*?class="photography-gallery-body"[\s\S]*?class="photography-sequence"/);
   assert.match(css, /#photography-gallery\{[^}]*display:block;/);
   assert.match(css, /\.photography-gallery-head\{[^}]*grid-template-columns:minmax\(0,1fr\) minmax\(0,[^)]+\);[^}]*border-top:1px solid var\(--color-rule\);[^}]*border-bottom:1px solid var\(--color-rule\);/);
   assert.match(css, /\.photography-frame--landscape\{[^}]*grid-column:1\/-1;[^}]*max-width:none;/);

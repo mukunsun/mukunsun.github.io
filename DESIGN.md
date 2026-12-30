@@ -4,7 +4,7 @@
 
 This is an **English-first** professional and personal website. English owns the default document language, metadata, and navigation; Chinese is a complete user-selected translation that never competes with the default entry path.
 
-The approved homepage order is **introduction → work experience → projects → education → outside work → contact**. The first layer is designed for fast scanning, with a deliberate **60/40 positioning** between professional evidence and personal context. The homepage uses headings, direct descriptions, headline metrics, and links. Education details belong in Education, and reporting notes belong with their figures on detail pages.
+The approved homepage order is **introduction → work experience → projects → education → outside work → contact**. The first layer is designed for fast scanning, with a deliberate **60/40 positioning** between professional evidence and personal context. The homepage uses headings, direct descriptions, headline metrics, and links. Education details belong in Education, and reporting notes belong with their figures on detail pages. Detail pages omit repeated subtitles, captions, and background notes. Keep dates, source labels, and captions that identify work, along with analysis and chart-reading guidance.
 
 ### Information architecture
 

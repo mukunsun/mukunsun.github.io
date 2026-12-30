@@ -41,7 +41,7 @@ test('four screenshot slots are explicit placeholders, not fake images or intera
     const slots = gallery.match(/<details class="screenshot-reserve">[\s\S]*?<\/details>/)?.[0] ?? "";
     assert.ok(slots);
     assert.doesNotMatch(slots, /<img|<button|data-enlarge/);
-    assert.match(gallery, /Design original|设计原稿/);
+    assert.doesNotMatch(gallery, /Design original|设计原稿/);
     assert.match(gallery, /visual-work.html#visual-tutoring-work/);
   }
   assert.equal((page.match(/TODO: replace with screenshot/g) ?? []).length, 4);
