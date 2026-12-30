@@ -59,8 +59,9 @@ test('Outside Work remains one asymmetric composition with three direct route li
   assert.doesNotMatch(home, /outside-work\.html#outside-|class="outside-action"/);
 });
 
-test('contact is neutral rather than a campaign sales pitch', () => {
+test('contact provides direct email and LinkedIn actions', () => {
   assert.match(home, /Get in touch\./);
-  assert.match(home, /Open to 2027 graduate opportunities across the U\.S\. Reach me by email or LinkedIn\./);
+  assert.match(home, /class="contact-action" href="mailto:/);
+  assert.match(home, /class="contact-action" href="https:\/\/www\.linkedin\.com\/in\/mukunsun"/);
   assert.doesNotMatch(home, /Let.{0,3}s make the next campaign/);
 });

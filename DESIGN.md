@@ -4,7 +4,7 @@
 
 This is an **English-first** professional and personal website. English owns the default document language, metadata, and navigation; Chinese is a complete user-selected translation that never competes with the default entry path.
 
-The approved homepage order is **introduction → work experience → projects → education → outside work → contact**. The first layer is designed for fast scanning, with a deliberate **60/40 positioning** between professional evidence and personal context. The homepage stays concise while the second layer carries depth.
+The approved homepage order is **introduction → work experience → projects → education → outside work → contact**. The first layer is designed for fast scanning, with a deliberate **60/40 positioning** between professional evidence and personal context. The homepage uses headings, direct descriptions, headline metrics, and links. Education details belong in Education, and reporting notes belong with their figures on detail pages.
 
 ### Information architecture
 
@@ -46,7 +46,7 @@ The document starts with `no-js`, so content is visible without JavaScript. When
 
 ## Component contracts
 
-- **Homepage introduction (2026-11-18)** pairs a serif name and sans-serif introduction on the left with the original portrait on the right. The name leads, followed by the marketing and communication focus, a short first-person description, the SUU affiliation, and one amber link to Work Experience. The legacy `#about` anchor lands on the introduction copy.
+- **Homepage introduction (2026-11-18)** pairs a serif name and sans-serif introduction on the left with the original portrait on the right. The name leads, followed by the marketing and communication focus, a short first-person description and one amber link to Work Experience. The legacy `#about` anchor lands on the introduction copy.
 - **Work Experience** lists three experience rows in reverse chronology, beginning with SUU Tutoring Center Lead Marketing and Media, followed by Vertex and YUYO. SUU shows cumulative account totals since September 2026 (76.8K views, 26K reach, 2.8K interactions), with the profile snapshot checked November 11, 2026, and research on tutoring awareness and barriers. Vertex shows 793K views, 3,548 upvotes and the 406K top post. YUYO shows 476 creators contacted, 45 collaborations and 8 paid partnerships. The rows use natural-ratio media and a branded placeholder for YUYO. A collapsed Earlier experience record contains the May 2026 interpreting/TA role and February-May 2025 Domino's role.
 - **Tutoring Center detail:** official Lead Marketing and Media title; Overview, What I do, cumulative results since September 2026, Tools, Gallery and Key learnings. Four current metric cards show 76.8K views, 26K reach, 2.8K interactions and approximately 80% non-follower views, sourced to the current resume and live LinkedIn profile checked November 11, 2026. A collapsed history keeps the September-October and September 1-28 reporting windows separate, including the earlier platform split. Account totals do not become personal causal uplift or bookings. Duties retain staff approval before publishing and include campus promotions and a survey on tutoring awareness and barriers, with findings presented to center leadership. No older response count is attached to the new survey wording. The existing four screenshot reserves remain labeled and collapsed. The shared compact navigation and 96px anchor offset remain.
 - **Interpreting and Teaching Assistant detail:** a concise bilingual route documenting Professor Sharon Lyman's SUU English writing program at Wuhan Polytechnic University in May 2026, bilingual classroom support and Excel records for 200+ students. Context, classroom support, course operations, communication learning and two supplied images remain. The role and professor name are confirmed by the current public LinkedIn profile.
@@ -57,7 +57,7 @@ The document starts with `no-js`, so content is visible without JavaScript. When
 - **Outside Work gateway:** three unequal entries in one link, with Music dominant, Photography supportive, and Places text-led.
 - **Travel journal:** 25 photographs across one cover and seven place chapters, with short observations and captions. A sticky desktop text index becomes a native place selector on mobile. Chapter images retain intrinsic natural ratios, and native enlargement shows the full image. English-first copy, captions, alt text, and controls have complete Chinese translations. The original place ledger stays collapsed at the bottom. Responsive WebPs provide 480px, 960px, and 1800px sources, with chapter images loaded lazily. The route inherits the existing gallery fonts and shared tokens without adding a palette.
 - **Homepage compact navigation** uses a native Sections disclosure for Work, Outside work, and Contact. The EN and 中文 controls sit beside it. The sans-serif Mukun Sun wordmark links to the top where space permits.
-- **Contact:** “Get in touch.”, one neutral availability sentence, and direct email/LinkedIn actions.
+- **Contact:** “Get in touch.” and direct email and LinkedIn actions.
 
 - **Bilingual repeated copy:** one translation selector may own multiple matching nodes; language application updates every match, so repeated actions such as both internship links remain synchronized.
 

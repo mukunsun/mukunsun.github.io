@@ -212,7 +212,6 @@ const en = {
     '.hero h1': 'Mukun Sun',
     '.hero .role': 'Marketing &amp; Communication',
     '.hero-description': 'I create social content, coordinate campaigns and turn audience research into practical recommendations.',
-    '.hero-education': 'Strategic Communication at Southern Utah University · Expected graduation August 2027',
     '.hero-primary': 'Explore my work <span aria-hidden="true">→</span>',
     '#vertex-nav .brand': 'Mukun Sun<span class="en">Vertex</span>',
     '#vertex-nav .links': '<a href="#vertex-context">Context</a><a href="#vertex-scope">Work</a><a href="#vertex-approach">How</a><a href="#vertex-data">Data</a><a href="#vertex-tooling">Tools</a><a href="#vertex-evidence">Numbers</a><a href="#vertex-community">Community</a>',
@@ -498,7 +497,6 @@ const en = {
         <ul class="community-list" aria-label="Community themes"><li>Consumer technology</li><li>Smart home</li><li>Gaming</li><li>Programming</li><li>Finance</li><li>Food &amp; drink</li><li>Parenting</li><li>Mental health</li><li>Relationships</li><li>Careers</li></ul>
       </div>`,
     '#projects .stitle': 'Projects',
-    '#projects .section-intro': "Data analysis, an AI tool in development, and selected campaign, event, and visual work.",
     '#projects .project-row--campus .project-copy strong': "Campus Welcome &amp; New Year Events",
     '#projects .project-row--campus .project-copy span': "Led a 22-person team planning and publishing social content. Top-performing event posts reached 8,000+ people, with up to 19,000 impressions.",
     '#projects .project-row--campus .project-action': 'View project <span aria-hidden="true">→</span>',
@@ -515,7 +513,6 @@ const en = {
     '#edu .edu-entry:nth-child(1) .edu-secondary': 'Minor · Business Analytics',
     "#edu .edu-coursework": "Relevant coursework: Social Media Strategies, Strategic Campaigns, Data Analytics, and Data Management.",
     '#outside-work .stitle': 'Outside Work',
-    '#outside-work .section-intro': 'Music, photography, and travel shape how I pay attention to people and atmosphere.',
     '#outside-work .outside-card:nth-child(1) strong': 'Music',
     '#outside-work .outside-card:nth-child(1) p': 'Upright and electric bass performance, ensemble work, and the planning behind live events.',
     '#outside-work .outside-card:nth-child(2) strong': 'Photography',
@@ -523,7 +520,6 @@ const en = {
     '#outside-work .outside-card:nth-child(3) strong': 'Travel',
     '#outside-work .outside-card:nth-child(3) p': 'Notes from cities and landscapes that sharpen how I notice culture, rhythm, and everyday detail.',
     '#contact h2': 'Get in touch.',
-    '#contact .contact-intro': 'You can reach me by email or LinkedIn.',
     '#contact .contact-action:nth-child(1) .contact-label': 'Email Me',
     '#contact .contact-action:nth-child(2) .contact-label': 'LinkedIn',
     '#contact .sign': '— Mukun Sun / 孙慕坤',
@@ -788,7 +784,6 @@ const zh = {
     '.hero h1': '孙慕坤',
     '.hero .role': '营销传播',
     '.hero-description': '我制作社交内容、协调传播活动，并根据受众研究提出具体建议。',
-    '.hero-education': '南犹他大学战略传播专业，预计于 2027 年 8 月毕业',
     '.hero-primary': '查看我的作品 <span aria-hidden="true">→</span>',
     '#vertex-nav .brand': '孙慕坤<span class="en">Vertex</span>',
     '#vertex-nav .links': '<a href="#vertex-context">背景</a><a href="#vertex-scope">工作</a><a href="#vertex-approach">方法</a><a href="#vertex-data">数据</a><a href="#vertex-tooling">工具</a><a href="#vertex-evidence">数字</a><a href="#vertex-community">社区</a>',
@@ -1074,7 +1069,6 @@ const zh = {
         <ul class="community-list" aria-label="社区主题"><li>消费科技</li><li>智能家居</li><li>游戏</li><li>编程</li><li>金融</li><li>食品饮料</li><li>母婴</li><li>心理健康</li><li>家庭关系</li><li>职业发展</li></ul>
       </div>`,
     '#projects .stitle': '项目',
-    '#projects .section-intro': "数据分析、开发中的 AI 工具，以及推广、活动与视觉作品精选。",
     '#projects .project-row--campus .project-copy strong': "校园迎新与新年活动",
     '#projects .project-row--campus .project-copy span': "带领 22 人宣传团队，统筹社交平台内容策划与发布。表现最好的活动帖子触达 8,000 多人，最高获得 19,000 次展示。",
     '#projects .project-row--campus .project-action': '查看项目 <span aria-hidden="true">→</span>',
@@ -1091,7 +1085,6 @@ const zh = {
     '#edu .edu-entry:nth-child(1) .edu-secondary': '辅修 · 商业分析',
     "#edu .edu-coursework": "相关课程：社交媒体策略、战略传播活动、数据分析、数据管理。",
     '#outside-work .stitle': '工作之外',
-    '#outside-work .section-intro': '音乐、摄影与旅行经历，塑造了我观察人与氛围的方式。',
     '#outside-work .outside-card:nth-child(1) strong': '音乐',
     '#outside-work .outside-card:nth-child(1) p': '低音提琴与电贝斯演奏、乐团合作，以及现场活动背后的策划。',
     '#outside-work .outside-card:nth-child(2) strong': '摄影',
@@ -1099,7 +1092,6 @@ const zh = {
     '#outside-work .outside-card:nth-child(3) strong': '旅行',
     '#outside-work .outside-card:nth-child(3) p': '来自城市与风景的记录，让我更敏锐地观察文化、节奏与日常细节。',
     '#contact h2': '联系我。',
-    '#contact .contact-intro': '你可以通过电子邮件或 LinkedIn 联系我。',
     '#contact .contact-action:nth-child(1) .contact-label': '给我发邮件',
     '#contact .contact-action:nth-child(2) .contact-label': 'LinkedIn',
     '#contact .sign': '— 孙慕坤 / Mukun Sun',
@@ -1177,7 +1169,6 @@ Object.assign(en.copy, {
   "#experience .experience-row--suu-tutoring .experience-dates": "Sep 2026 - Present · Cedar City, Utah",
   "#experience .experience-row--suu-tutoring .experience-responsibility": "I produce graphics and short videos and coordinate campus promotions with center staff. I designed and analyzed a student survey on tutoring awareness and barriers, then presented findings and outreach recommendations to center leadership.",
   "#experience .experience-row--suu-tutoring .experience-proofline": "<strong>103.8K</strong> views · <strong>38K</strong> reach · <strong>4.3K</strong> interactions",
-  "#experience .experience-row--suu-tutoring .experience-report-period": "Account totals since Sep 2026 · About 80% of views from non-followers",
 });
 Object.assign(en.attributes, {
   "#tutoring-nav .lang-switch": {
@@ -1212,7 +1203,6 @@ Object.assign(zh.copy, {
   "#experience .experience-row--suu-tutoring .experience-dates": "2026.09 至今 · 美国犹他州锡达城",
   "#experience .experience-row--suu-tutoring .experience-responsibility": "我制作平面宣传素材和短视频，并与中心工作人员协调校园推广。我设计并分析了学生问卷，了解他们对辅导服务的认知和使用障碍，并向中心管理团队汇报结果与推广建议。",
   "#experience .experience-row--suu-tutoring .experience-proofline": "<strong>103.8K</strong> 浏览量 · <strong>38K</strong> 触达 · <strong>4.3K</strong> 次互动",
-  "#experience .experience-row--suu-tutoring .experience-report-period": "2026 年 9 月起的账号累计数据 · 约 80% 的浏览来自非粉丝",
 });
 Object.assign(zh.attributes, {
   "#tutoring-nav .lang-switch": {
@@ -1335,7 +1325,6 @@ Object.assign(en.copy, {
   "#projects .project-row--microloud .project-copy span": "Developing an AI-powered marketing tool to help artists with limited budgets attract potential clients. I developed the brand positioning, cross-channel content plans, and a measurement framework.",
   "#projects .project-row--microloud .project-status": "In development · Jul 2026 - Present",
   "#projects .project-row--microloud .project-action": "Explore the project <span aria-hidden=\"true\">→</span>",
-  "#contact .contact-intro": "Open to 2027 graduate opportunities across the U.S. Reach me by email or LinkedIn.",
   "#microloud-nav .brand": "Mukun Sun · Microloud",
   "#microloud-nav .links": "<a href=\"#microloud-overview\">Overview</a><a href=\"#microloud-work\">Work to date</a><a href=\"#microloud-measurement\">Measurement plan</a>",
   "#microloud-nav .compact-nav summary": "Sections",
@@ -1372,7 +1361,6 @@ Object.assign(zh.copy, {
   "#projects .project-row--microloud .project-copy span": "正在开发一款 AI 营销工具，帮助预算有限的艺术家吸引潜在客户。我负责品牌定位、跨渠道内容规划和效果评估框架。",
   "#projects .project-row--microloud .project-status": "开发中 · 2026 年 7 月至今",
   "#projects .project-row--microloud .project-action": "了解项目 <span aria-hidden=\"true\">→</span>",
-  "#contact .contact-intro": "关注全美 2027 届毕业生机会，欢迎通过邮件或 LinkedIn 联系我。",
   "#microloud-nav .brand": "孙慕坤 · Microloud",
   "#microloud-nav .links": "<a href=\"#microloud-overview\">问题</a><a href=\"#microloud-work\">当前工作</a><a href=\"#microloud-measurement\">衡量计划</a>",
   "#microloud-nav .compact-nav summary": "目录",
@@ -1420,7 +1408,6 @@ Object.assign(en.copy, {
   "#earlier-dominos .previous-meta": "Part-time · Feb 2025 - May 2025 · Wuhan, China",
   "#earlier-dominos .previous-description": "Worked across front-of-house service, kitchen, and delivery, handling orders during busy shifts alongside full-time study.",
   "#edu .edu-credentials summary": "SUU competency credentials",
-  "#edu .credential-context": "Issued by Southern Utah University, September-November 2026. Select a credential to view its public record.",
   "#credential-engaged-influencer": "Engaged Influencer",
   "#credential-task-prioritization": "Task Prioritization",
   "#credential-versatile-communicator": "Versatile Communicator",
@@ -1442,7 +1429,6 @@ Object.assign(zh.copy, {
   "#earlier-dominos .previous-meta": "兼职 · 2025 年 2-5 月 · 中国武汉",
   "#earlier-dominos .previous-description": "在全日制学习期间兼顾门店工作，轮岗前台、后厨与配送，处理订单并应对繁忙班次。",
   "#edu .edu-credentials summary": "SUU 能力认证",
-  "#edu .credential-context": "由南犹他大学于 2026 年 9-11 月颁发。点击名称可查看公开认证记录。",
   "#credential-engaged-influencer": "Engaged Influencer<span class=\"credential-translation\">积极参与与影响力</span>",
   "#credential-task-prioritization": "Task Prioritization<span class=\"credential-translation\">任务优先级管理</span>",
   "#credential-versatile-communicator": "Versatile Communicator<span class=\"credential-translation\">多场景沟通</span>",

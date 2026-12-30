@@ -51,7 +51,7 @@ test('archived teaching-assistant copy stays within the approved evidence bounda
 
 test('each internship has stable scoped translation selectors', () => {
   const fieldsByModifier = {
-    'suu-tutoring': ['experience-company', 'experience-role', 'experience-dates', 'experience-responsibility', 'experience-proofline', 'experience-report-period'],
+    'suu-tutoring': ['experience-company', 'experience-role', 'experience-dates', 'experience-responsibility', 'experience-proofline'],
     vertex: ['experience-company', 'experience-role', 'experience-dates', 'experience-responsibility'],
     xinyuyou: ['experience-company', 'experience-role', 'experience-dates', 'experience-responsibility', 'experience-proofline'],
   };

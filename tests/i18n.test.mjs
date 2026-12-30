@@ -315,7 +315,6 @@ test('language module declares all public page keys and the shared cache key', (
 test('homepage dictionaries own the approved first-layer selectors', () => {
   const selectors = [
     '.hero-description',
-    '.hero-education',
     '.hero-primary',
     '#edu .edu-tools',
     '#experience .experience-row--vertex .experience-proofline',
@@ -328,14 +327,12 @@ test('homepage dictionaries own the approved first-layer selectors', () => {
     '#outside-work .outside-card:nth-child(2) strong',
     '#outside-work .outside-card:nth-child(3) strong',
     '#contact h2',
-    '#contact .contact-intro',
   ];
   for (const selector of selectors) {
     assert.ok(LANGUAGES.en.copy[selector], selector);
     assert.ok(LANGUAGES.zh.copy[selector], selector);
   }
   assert.equal(LANGUAGES.en.copy['#projects .project-row--visual .project-copy strong'], 'Selected Visual Work');
-  assert.equal(LANGUAGES.en.copy['#contact .contact-intro'], 'Open to 2027 graduate opportunities across the U.S. Reach me by email or LinkedIn.');
   const dictionarySelectors = Object.keys(LANGUAGES.en.copy);
   assert.equal(dictionarySelectors.some((selector) => /capability-row|\.visual-archive|project-context|project-contribution/.test(selector)), false);
 });
@@ -453,5 +450,5 @@ test('page exposes a bilingual control and direct outside-work gateway media', a
   assert.equal(LANGUAGES.en.attributes[portrait].alt, 'Portrait of Mukun Sun');
   assert.equal(LANGUAGES.zh.attributes[portrait].alt, '孙慕坤肖像');
   assert.doesNotMatch(html, /<details class="visual-archive"/);
-  assert.match(html, /src="i18n\.js\?v=20261215-airbnb"/);
+  assert.match(html, /src="i18n\.js\?v=home-copy"/);
 });
